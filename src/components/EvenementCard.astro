@@ -1,0 +1,46 @@
+---
+import { directusAssetUrl } from '../lib/directus';
+
+interface Props {
+  slug: string;
+  title: string;
+  dateDebut: string;
+  lieu: string;
+  statutEvenement: string;
+  image?: string | null;
+}
+
+const { slug, title, dateDebut, lieu, statutEvenement, image } = Astro.props;
+const imageUrl = directusAssetUrl(image, 'width=600&height=400&fit=cover');
+
+const statutLabels: Record<string, string> = {
+  prevu: 'Prévu',
+  confirme: 'Confirmé',
+  annule: 'Annulé',
+  complet: 'Complet',
+};
+---
+
+<article class="card">
+  {imageUrl && <img src={imageUrl} alt={title} loading="lazy" width="600" height="400" />}
+  <div class="card-body">
+    <p class={`badge badge-${statutEvenement}`}>
+      {statutLabels[statutEvenement] ?? statutEvenement}
+    </p>
+    <h3><a href={`/vie-du-club/calendrier/${slug}/`}>{title}</a></h3>
+    <p class="card-meta">
+      <time datetime={dateDebut}>
+        {
+          new Date(dateDebut).toLocaleDateString('fr-FR', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          })
+        }
+      </time>
+      · {lieu}
+    </p>
+  </div>
+</article>

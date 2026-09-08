@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import EvenementCard from '../components/EvenementCard.astro';
+import MoonPhaseWidget from '../components/MoonPhaseWidget.astro';
+import SeeingWidget from '../components/SeeingWidget.astro';
+import SunWidget from '../components/SunWidget.astro';
+
+const articles = (await getCollection('articles'))
+  .sort(
+    (a, b) =>
+      new Date(b.data.published_at ?? 0).getTime() - new Date(a.data.published_at ?? 0).getTime(),
+  )
+  .slice(0, 3);
+
+const now = Date.now();
+const evenements = (await getCollection('evenements'))
+  .filter((e) => new Date(e.data.date_debut).getTime() >= now)
+  .sort((a, b) => new Date(a.data.date_debut).getTime() - new Date(b.data.date_debut).getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout
+  title="CAL27 — Club d'Astronomie de Louviers"
+  description="Association loi 1901 dédiée à l'astronomie amateur à Louviers : soirées d'observation, blog, vie du club et AstroKidz."
+>
+  <section class="hero">
+    <div class="container">
+      <h1>Club d'Astronomie de Louviers</h1>
+      <p>
+        Observons le ciel ensemble. Rejoignez une association loi 1901 passionnée d'astronomie
+        amateur.
+      </p>
+      <a class="button" href="/vie-du-club/adhesion/">Adhérer à l'association</a>
+    </div>
+  </section>
+
+  <section class="container">
+    <h2>Le ciel en direct</h2>
+    <div class="widget-grid">
+      <MoonPhaseWidget />
+      <SeeingWidget />
+      <SunWidget />
+    </div>
+  </section>
+
+  <section class="container">
+    <h2>Prochains rendez-vous</h2>
+    {evenements.length === 0 && <p>Aucun événement à venir pour le moment.</p>}
+    <div class="card-grid">
+      {
+        evenements.map((e) => (
+          <EvenementCard
+            slug={e.data.slug}
+            title={e.data.title}
+            dateDebut={e.data.date_debut}
+            lieu={e.data.lieu}
+            statutEvenement={e.data.statut_evenement}
+            image={e.data.image}
+          />
+        ))
+      }
+    </div>
+    <p><a href="/vie-du-club/calendrier/">Voir tout le calendrier →</a></p>
+  </section>
+
+  <section class="container">
+    <h2>Dernières actualités du blog</h2>
+    <div class="card-grid">
+      {
+        articles.map((a) => (
+          <ArticleCard
+            slug={a.data.slug}
+            title={a.data.title}
+            excerpt={a.data.excerpt}
+            coverImage={a.data.cover_image}
+            publishedAt={a.data.published_at}
+          />
+        ))
+      }
+    </div>
+    <p><a href="/blog/">Voir tout le blog →</a></p>
+  </section>
+</BaseLayout>

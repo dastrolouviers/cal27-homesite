@@ -1,0 +1,33 @@
+---
+const year = new Date().getFullYear();
+
+// ⚠️ Adresse à confirmer : le local du club (Manoir de Bigard) se trouve
+// rue du Quai à Louviers, mais le numéro exact n'a pas pu être vérifié.
+// Corrigez ADRESSE ci-dessous une fois confirmé.
+const ADRESSE = 'Manoir de Bigard, rue du Quai, 27400 Louviers';
+const MAPS_URL = `https://www.openstreetmap.org/search?query=${encodeURIComponent(ADRESSE)}`;
+---
+
+<footer class="site-footer">
+  <div class="container footer-plan">
+    <div>
+      <h2>Nous trouver</h2>
+      <address>
+        {ADRESSE}
+        <br />
+        <a href={MAPS_URL} target="_blank" rel="noopener">Voir sur la carte →</a>
+      </address>
+    </div>
+  </div>
+  <div class="container footer-inner">
+    <p>&copy; {year} CAL27 — Club d'Astronomie de Louviers. Association loi 1901.</p>
+    <p>
+      <a href="mailto:contact@astrolouviers.fr">contact@astrolouviers.fr</a>
+    </p>
+    <nav aria-label="Liens utiles">
+      <a href="/contact/">Contact</a>
+      <a href="/vie-du-club/adhesion/">Adhérer</a>
+      <a href="/vie-du-club/statuts/">Statuts</a>
+    </nav>
+  </div>
+</footer>

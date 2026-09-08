@@ -1,0 +1,27 @@
+---
+// Widget "seeing" (astronomie) meteoblue pour Louviers, généré depuis
+// https://www.meteoblue.com/fr/meteo/widget/setupseeing/louviers_france_2997336
+// (compte du club). Ne pas retirer le lien d'attribution meteoblue ci-dessous
+// : c'est une condition d'utilisation du widget.
+const SEEING_WIDGET_SRC =
+  'https://www.meteoblue.com/fr/meteo/widget/seeing/louviers_france_2997336?geoloc=fixed&noground=0&user_key=692edf240fa0d814&embed_key=6619931762023c1d&sig=534a9823c9d1e24d2bd37fdb73f32089eeac752496cc767db5a3304336001070';
+---
+
+<div class="widget-card">
+  <h3>Seeing à Louviers</h3>
+  <div class="widget-seeing-frame">
+    <iframe
+      src={SEEING_WIDGET_SRC}
+      title="Prévisions astronomiques (seeing) pour Louviers — meteoblue"
+      loading="lazy"
+      allowtransparency="true"
+      sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox"
+    ></iframe>
+  </div>
+  <p class="widget-credit">
+    <!-- DO NOT REMOVE THIS LINK -->
+    <a href="https://www.meteoblue.com/fr/meteo/semaine/index" target="_blank" rel="noopener">
+      meteoblue
+    </a>
+  </p>
+</div>

@@ -1,0 +1,22 @@
+---
+// Image du Soleil mise à jour en continu par le satellite SDO de la NASA
+// (HMI Intensitygram colorisé). URL publique stable, pas de clé requise.
+const SUN_IMAGE_URL = 'https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_HMIIC.jpg';
+---
+
+<div class="widget-card">
+  <h3>Le Soleil aujourd'hui</h3>
+  <a href="https://sdo.gsfc.nasa.gov" target="_blank" rel="noopener">
+    <img
+      src={SUN_IMAGE_URL}
+      alt="Image du Soleil en temps quasi réel (NASA SDO, HMI Intensitygram colorisé)"
+      loading="lazy"
+      width="1024"
+      height="1024"
+      class="widget-image"
+    />
+  </a>
+  <p class="widget-credit">
+    Image : <a href="https://sdo.gsfc.nasa.gov" target="_blank" rel="noopener">NASA SDO</a>
+  </p>
+</div>

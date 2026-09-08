@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pages = await getCollection('pages_statiques');
+const page = pages.find((p) => p.data.slug === 'contact');
+---
+
+<BaseLayout
+  title={page?.data.seo_title ?? page?.data.title ?? 'Contact'}
+  description={page?.data.seo_description ?? "Contactez le club d'astronomie CAL27."}
+>
+  <div class="container article-detail">
+    <h1>{page?.data.title ?? 'Contact'}</h1>
+    {
+      page ? (
+        <div class="prose" set:html={page.data.content} />
+      ) : (
+        <p>
+          Pour toute question, écrivez-nous à{' '}
+          <a href="mailto:contact@astrolouviers.fr">contact@astrolouviers.fr</a>.
+        </p>
+      )
+    }
+  </div>
+</BaseLayout>

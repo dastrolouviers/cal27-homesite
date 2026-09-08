@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { directusAssetUrl } from '../../lib/directus';
+
+const albums = await getCollection('galerie_albums');
+const photos = await getCollection('galerie_photos');
+---
+
+<BaseLayout
+  title="Galerie photo"
+  description="Photos des soirées d'observation et événements du club CAL27."
+>
+  <div class="container">
+    <h1>Galerie photo</h1>
+    {albums.length === 0 && <p>Aucune photo publiée pour le moment.</p>}
+    {
+      albums.map((album) => {
+        const albumPhotos = photos
+          .filter((p) => String(p.data.album) === album.id)
+          .sort((a, b) => (a.data.ordre ?? 0) - (b.data.ordre ?? 0));
+        return (
+          <section class="gallery-album">
+            <h2>{album.data.titre}</h2>
+            {albumPhotos.length === 0 && <p>Aucune photo dans cet album pour le moment.</p>}
+            <div class="gallery-grid">
+              {albumPhotos.map((photo) => {
+                const url = directusAssetUrl(photo.data.image, 'width=500&height=500&fit=cover');
+                return url ? (
+                  <img
+                    src={url}
+                    alt={photo.data.legende ?? album.data.titre}
+                    loading="lazy"
+                    width="500"
+                    height="500"
+                  />
+                ) : null;
+              })}
+            </div>
+          </section>
+        );
+      })
+    }
+  </div>
+</BaseLayout>

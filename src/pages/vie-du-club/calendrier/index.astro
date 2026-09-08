@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EvenementCard from '../../../components/EvenementCard.astro';
+
+const now = Date.now();
+const all = await getCollection('evenements');
+const upcoming = all
+  .filter((e) => new Date(e.data.date_debut).getTime() >= now)
+  .sort((a, b) => new Date(a.data.date_debut).getTime() - new Date(b.data.date_debut).getTime());
+const past = all
+  .filter((e) => new Date(e.data.date_debut).getTime() < now)
+  .sort((a, b) => new Date(b.data.date_debut).getTime() - new Date(a.data.date_debut).getTime());
+---
+
+<BaseLayout
+  title="Calendrier"
+  description="Soirées d'observation et événements du club d'astronomie CAL27."
+>
+  <div class="container">
+    <h1>Calendrier</h1>
+
+    <h2>À venir</h2>
+    {upcoming.length === 0 && <p>Aucun événement programmé pour le moment.</p>}
+    <div class="card-grid">
+      {
+        upcoming.map((e) => (
+          <EvenementCard
+            slug={e.data.slug}
+            title={e.data.title}
+            dateDebut={e.data.date_debut}
+            lieu={e.data.lieu}
+            statutEvenement={e.data.statut_evenement}
+            image={e.data.image}
+          />
+        ))
+      }
+    </div>
+
+    {
+      past.length > 0 && (
+        <>
+          <h2>Événements passés</h2>
+          <div class="card-grid">
+            {past.map((e) => (
+              <EvenementCard
+                slug={e.data.slug}
+                title={e.data.title}
+                dateDebut={e.data.date_debut}
+                lieu={e.data.lieu}
+                statutEvenement={e.data.statut_evenement}
+                image={e.data.image}
+              />
+            ))}
+          </div>
+        </>
+      )
+    }
+  </div>
+</BaseLayout>

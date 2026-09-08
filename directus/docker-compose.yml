@@ -1,0 +1,73 @@
+services:
+  database:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${DB_USER} -d ${DB_DATABASE}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  directus:
+    # Vérifiez la dernière version stable avant déploiement :
+    # https://github.com/directus/directus/releases
+    image: directus/directus:12.3.1
+    restart: unless-stopped
+    ports:
+      - '8055:8055'
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      KEY: ${DIRECTUS_KEY}
+      SECRET: ${DIRECTUS_SECRET}
+
+      DB_CLIENT: pg
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+
+      PUBLIC_URL: ${PUBLIC_URL}
+
+      # Clé de licence Directus (Open Innovation Grant, gratuite pour les
+      # associations/petites structures). Sans elle, les permissions restreintes
+      # (champs limités, filtres par item) ne sont pas disponibles — voir
+      # docs/directus-schema.md. Laissez vide tant que vous ne l'avez pas.
+      LICENSE_KEY: ${LICENSE_KEY:-}
+
+      # CORS : autorise le site Astro (build + prévisualisation) à requêter l'API
+      CORS_ENABLED: 'true'
+      CORS_ORIGIN: ${PUBLIC_SITE_URL}
+
+      # Authentification Google OAuth / OpenID Connect (Google Workspace).
+      # AUTH_PROVIDERS reste vide tant qu'AUTH_GOOGLE_CLIENT_ID/SECRET ne sont
+      # pas renseignés dans .env, pour ne pas bloquer le démarrage en dev local
+      # (Directus tente sinon de résoudre l'issuer OIDC au boot).
+      AUTH_PROVIDERS: ${AUTH_PROVIDERS:-}
+      AUTH_GOOGLE_DRIVER: openid
+      AUTH_GOOGLE_CLIENT_ID: ${AUTH_GOOGLE_CLIENT_ID}
+      AUTH_GOOGLE_CLIENT_SECRET: ${AUTH_GOOGLE_CLIENT_SECRET}
+      AUTH_GOOGLE_ISSUER_URL: ${AUTH_GOOGLE_ISSUER_URL}
+      AUTH_GOOGLE_IDENTIFIER_KEY: email
+      # false : seuls les comptes déjà invités dans Directus peuvent se connecter
+      AUTH_GOOGLE_ALLOW_PUBLIC_REGISTRATION: 'false'
+      AUTH_GOOGLE_DEFAULT_ROLE_ID: ${AUTH_GOOGLE_DEFAULT_ROLE_ID}
+    volumes:
+      - uploads:/directus/uploads
+      - extensions:/directus/extensions
+
+volumes:
+  db_data:
+  uploads:
+  extensions:

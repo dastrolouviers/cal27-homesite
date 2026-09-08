@@ -1,0 +1,80 @@
+---
+const links = [
+  { href: '/', label: 'Accueil' },
+  {
+    label: 'Vie du club',
+    href: '/vie-du-club/',
+    children: [
+      { href: '/vie-du-club/statuts/', label: 'Statuts' },
+      { href: '/vie-du-club/calendrier/', label: 'Calendrier' },
+      { href: '/vie-du-club/materiel/', label: 'Matériel' },
+      { href: '/vie-du-club/adhesion/', label: 'Adhésion' },
+    ],
+  },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/astrokidz/', label: 'AstroKidz' },
+  { href: '/contact/', label: 'Contact' },
+];
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) => currentPath === href || currentPath.startsWith(href);
+---
+
+<nav class="main-nav" aria-label="Navigation principale">
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+    <span class="sr-only">Ouvrir le menu</span>
+    <span aria-hidden="true">☰</span>
+  </button>
+  <ul id="nav-menu" class="nav-menu">
+    {
+      links.map((link) =>
+        link.children ? (
+          <li class="nav-item has-children">
+            <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
+              {link.label}
+            </a>
+            <ul class="nav-submenu">
+              {link.children.map((child) => (
+                <li>
+                  <a href={child.href} aria-current={isActive(child.href) ? 'page' : undefined}>
+                    {child.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ) : (
+          <li class="nav-item">
+            <a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ),
+      )
+    }
+  </ul>
+</nav>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('nav-menu');
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    menu?.classList.toggle('is-open');
+  });
+
+  // Sous-menu "Vie du club" : au clic sur mobile/tactile (le survol suffit au clavier/souris desktop)
+  document.querySelectorAll('.nav-item.has-children > a').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const parent = link.parentElement;
+      if (!parent || window.innerWidth > 672) return;
+      if (!parent.classList.contains('is-open')) {
+        event.preventDefault();
+        document
+          .querySelectorAll('.nav-item.has-children.is-open')
+          .forEach((el) => el.classList.remove('is-open'));
+        parent.classList.add('is-open');
+      }
+    });
+  });
+</script>

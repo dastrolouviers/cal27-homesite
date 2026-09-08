@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { directusAssetUrl } from '../../../lib/directus';
+
+const materiel = (await getCollection('materiel')).sort((a, b) =>
+  a.data.nom.localeCompare(b.data.nom, 'fr'),
+);
+---
+
+<BaseLayout
+  title="Matériel du club"
+  description="Le matériel d'observation que le club prête gratuitement à ses adhérents."
+>
+  <div class="container">
+    <h1>Matériel du club</h1>
+    <p>
+      Le club met gratuitement à disposition de ses adhérents du matériel d'observation.
+      Renseignez-vous en réunion ou via la page <a href="/contact/">contact</a> pour l'emprunter.
+    </p>
+    {materiel.length === 0 && <p>Aucun matériel référencé pour le moment.</p>}
+    <div class="card-grid">
+      {
+        materiel.map((item) => {
+          const photoUrl = directusAssetUrl(item.data.photo, 'width=500&height=350&fit=cover');
+          return (
+            <article class="card">
+              {photoUrl && (
+                <img src={photoUrl} alt={item.data.nom} loading="lazy" width="500" height="350" />
+              )}
+              <div class="card-body">
+                <p class={`badge ${item.data.disponible ? 'badge-confirme' : 'badge-complet'}`}>
+                  {item.data.disponible ? 'Disponible' : 'Emprunté'}
+                </p>
+                <h3>{item.data.nom}</h3>
+                {item.data.categorie && <p class="card-meta">{item.data.categorie}</p>}
+                {item.data.description && <p>{item.data.description}</p>}
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</BaseLayout>

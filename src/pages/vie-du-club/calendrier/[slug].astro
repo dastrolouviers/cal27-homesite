@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { directusAssetUrl } from '../../../lib/directus';
+
+export async function getStaticPaths() {
+  const evenements = await getCollection('evenements');
+  return evenements.map((evenement) => ({
+    params: { slug: evenement.data.slug },
+    props: { evenement },
+  }));
+}
+
+const { evenement } = Astro.props;
+const {
+  title,
+  date_debut,
+  date_fin,
+  lieu,
+  description,
+  meteo_prevue,
+  statut_evenement,
+  places_max,
+  inscription_requise,
+  image,
+} = evenement.data;
+const imageUrl = directusAssetUrl(image, 'width=1200');
+
+const statutLabels: Record<string, string> = {
+  prevu: 'Prévu',
+  confirme: 'Confirmé',
+  annule: 'Annulé',
+  complet: 'Complet',
+};
+
+const dateOptions: Intl.DateTimeFormatOptions = {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+};
+---
+
+<BaseLayout title={title} description={description} image={imageUrl}>
+  <article class="container article-detail">
+    <p class={`badge badge-${statut_evenement}`}>
+      {statutLabels[statut_evenement] ?? statut_evenement}
+    </p>
+    <h1>{title}</h1>
+    <dl class="event-facts">
+      <div>
+        <dt>Date</dt>
+        <dd>
+          <time datetime={date_debut}>
+            {new Date(date_debut).toLocaleDateString('fr-FR', dateOptions)}
+          </time>
+          {
+            date_fin && (
+              <>
+                {' — '}
+                <time datetime={date_fin}>
+                  {new Date(date_fin).toLocaleDateString('fr-FR', dateOptions)}
+                </time>
+              </>
+            )
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Lieu</dt>
+        <dd>{lieu}</dd>
+      </div>
+      {
+        meteo_prevue && (
+          <div>
+            <dt>Météo prévue</dt>
+            <dd>{meteo_prevue}</dd>
+          </div>
+        )
+      }
+      {
+        places_max && (
+          <div>
+            <dt>Places</dt>
+            <dd>
+              {places_max}
+              {inscription_requise ? ' (inscription requise)' : ''}
+            </dd>
+          </div>
+        )
+      }
+    </dl>
+    {imageUrl && <img src={imageUrl} alt={title} />}
+    {description && <div class="prose" set:html={description} />}
+  </article>
+</BaseLayout>

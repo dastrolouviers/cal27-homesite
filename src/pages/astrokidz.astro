@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pages = await getCollection('pages_statiques');
+const page = pages.find((p) => p.data.slug === 'astrokidz');
+---
+
+<BaseLayout
+  title={page?.data.seo_title ?? page?.data.title ?? 'AstroKidz'}
+  description={page?.data.seo_description ??
+    "Les activités d'astronomie du club dédiées aux enfants."}
+>
+  <div class="container article-detail">
+    <h1>{page?.data.title ?? 'AstroKidz'}</h1>
+    {
+      page ? (
+        <div class="prose" set:html={page.data.content} />
+      ) : (
+        <p>Le contenu de cette page sera bientôt disponible.</p>
+      )
+    }
+  </div>
+</BaseLayout>

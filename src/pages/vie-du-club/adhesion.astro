@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const pages = await getCollection('pages_statiques');
+const page = pages.find((p) => p.data.slug === 'adhesion');
+---
+
+<BaseLayout
+  title={page?.data.seo_title ?? page?.data.title ?? 'Adhésion'}
+  description={page?.data.seo_description}
+>
+  <div class="container article-detail">
+    <h1>{page?.data.title ?? 'Adhésion'}</h1>
+    {
+      page ? (
+        <div class="prose" set:html={page.data.content} />
+      ) : (
+        <p>Le contenu de cette page sera bientôt disponible.</p>
+      )
+    }
+  </div>
+</BaseLayout>

@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { directusAssetUrl } from '../../lib/directus';
+
+const sections = [
+  {
+    href: '/vie-du-club/statuts/',
+    title: 'Statuts',
+    description: 'Le cadre associatif du club (association loi 1901).',
+  },
+  {
+    href: '/vie-du-club/calendrier/',
+    title: 'Calendrier',
+    description: "Les prochaines soirées d'observation et rendez-vous du club.",
+  },
+  {
+    href: '/vie-du-club/materiel/',
+    title: 'Matériel',
+    description: 'Le matériel prêté gratuitement aux adhérents.',
+  },
+  {
+    href: '/vie-du-club/adhesion/',
+    title: 'Adhésion',
+    description: 'Comment rejoindre le club.',
+  },
+];
+
+const membres = (await getCollection('membres_bureau')).sort(
+  (a, b) => (a.data.ordre_affichage ?? 0) - (b.data.ordre_affichage ?? 0),
+);
+---
+
+<BaseLayout
+  title="Vie du club"
+  description="Statuts, calendrier, matériel et adhésion du club d'astronomie CAL27."
+>
+  <div class="container">
+    <h1>Vie du club</h1>
+    <div class="card-grid">
+      {
+        sections.map((s) => (
+          <article class="card">
+            <div class="card-body">
+              <h3>
+                <a href={s.href}>{s.title}</a>
+              </h3>
+              <p>{s.description}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <h2>Le bureau</h2>
+    {membres.length === 0 && <p>Composition du bureau à venir.</p>}
+    <div class="card-grid">
+      {
+        membres.map((m) => {
+          const photoUrl = directusAssetUrl(m.data.photo, 'width=300&height=300&fit=cover');
+          return (
+            <div class="card member-card">
+              {photoUrl && (
+                <img
+                  src={photoUrl}
+                  alt={`${m.data.prenom} ${m.data.nom}`}
+                  width="300"
+                  height="300"
+                />
+              )}
+              <div class="card-body">
+                <h3>
+                  {m.data.prenom} {m.data.nom}
+                </h3>
+                <p class="card-meta">{m.data.fonction}</p>
+                {m.data.bio && <p>{m.data.bio}</p>}
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</BaseLayout>

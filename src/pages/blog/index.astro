@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+
+const articles = (await getCollection('articles')).sort(
+  (a, b) =>
+    new Date(b.data.published_at ?? 0).getTime() - new Date(a.data.published_at ?? 0).getTime(),
+);
+---
+
+<BaseLayout title="Blog" description="Toutes les actualités du club d'astronomie CAL27.">
+  <div class="container">
+    <h1>Blog</h1>
+    {articles.length === 0 && <p>Aucun article publié pour le moment.</p>}
+    <div class="card-grid">
+      {
+        articles.map((a) => (
+          <ArticleCard
+            slug={a.data.slug}
+            title={a.data.title}
+            excerpt={a.data.excerpt}
+            coverImage={a.data.cover_image}
+            publishedAt={a.data.published_at}
+          />
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
