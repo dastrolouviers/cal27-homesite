@@ -62,14 +62,14 @@ défaut de Directus) pour rester cohérent d'une collection à l'autre.
 
 ### `pages_statiques`
 
-| Champ             | Type Directus  | Notes                                                                         |
-| ----------------- | -------------- | ----------------------------------------------------------------------------- |
-| `status`          | Statut         |                                                                               |
-| `slug`            | String, unique | valeurs attendues par le site : `statuts`, `adhesion`, `contact`, `astrokidz` |
-| `title`           | String         |                                                                               |
-| `content`         | WYSIWYG        |                                                                               |
-| `seo_title`       | String         | optionnel                                                                     |
-| `seo_description` | Text           | optionnel                                                                     |
+| Champ             | Type Directus  | Notes                                                                                                                            |
+| ----------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `status`          | Statut         |                                                                                                                                  |
+| `slug`            | String, unique | valeurs attendues par le site : `qui-sommes-nous`, `statuts`, `adhesion`, `contact`, `astrokidz`, `politique-de-confidentialite` |
+| `title`           | String         |                                                                                                                                  |
+| `content`         | WYSIWYG        |                                                                                                                                  |
+| `seo_title`       | String         | optionnel                                                                                                                        |
+| `seo_description` | Text           | optionnel                                                                                                                        |
 
 ### `galerie_albums`
 

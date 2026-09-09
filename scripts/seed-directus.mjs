@@ -459,6 +459,14 @@ async function main() {
 
   const pages = [
     {
+      slug: 'qui-sommes-nous',
+      title: 'Qui sommes-nous ?',
+      content:
+        "<p>Le club se réunit toutes les deux semaines en soirée au Manoir de Bigard, à Louviers. À chaque séance, un membre présente un sujet qui lui tient à cœur : une planète du système solaire, une galaxie, la matière noire, ou tout autre coin de l'Univers.</p>" +
+        "<p>Quand le ciel le permet, la séance se transforme en observation. On s'éloigne autant que possible de la pollution lumineuse et on sort les télescopes — dont ceux du club, prêtés gratuitement aux adhérents pour qu'ils trouvent l'instrument qui leur correspond.</p>" +
+        '<p>Une question, une envie de nous rejoindre ? Écrivez-nous à <a href="mailto:contact@astrolouviers.fr">contact@astrolouviers.fr</a>.</p>',
+    },
+    {
       slug: 'statuts',
       title: 'Statuts',
       content:
@@ -481,6 +489,45 @@ async function main() {
       title: 'AstroKidz',
       content:
         "<p>AstroKidz propose aux enfants des séances et activités d'initiation à l'astronomie. Renseignez-vous auprès du club pour les prochaines dates.</p>",
+    },
+    {
+      slug: 'politique-de-confidentialite',
+      title: 'Politique de confidentialité',
+      content: `<p>Le Club d'Astronomie de Louviers accorde une importance toute particulière au droit à la vie privée des internautes et s'engage à protéger leurs données personnelles selon la législation française et européenne en vigueur. Aucune donnée personnelle n'est demandée aux visiteurs pour leur permettre de consulter le site Internet www.astrolouviers.fr.</p>
+<p>La présente politique de confidentialité expose nos pratiques concernant les informations que nous pouvons collecter sur le Site et leur utilisation.</p>
+<h2>1. Identité du responsable de traitement</h2>
+<p>Le CAL (Club d'Astronomie de Louviers), telle qu'identifiée ci-dessous, agit en qualité de Responsable de traitement à l'égard des données personnelles collectées sur le Site :</p>
+<p>Club d'Astronomie de Louviers<br>SIRET : <br>CAL, Mairie de Louviers, BP 621, 27406 LOUVIERS CEDEX</p>
+<h2>2. Portée et acceptation de notre Politique de Confidentialité</h2>
+<p>La présente Politique de Confidentialité s'applique à toutes les informations collectées à partir de www.astrolouviers.fr ou astrolouviers.fr et ne s'applique pas aux informations collectées à partir d'autres sources comme notre page Facebook.</p>
+<p>En utilisant notre site, vous acceptez les termes de notre Politique de Confidentialité. Si vous refusez les termes de notre Politique de Confidentialité, nous vous demandons de ne pas nous transmettre d'information à caractère personnel.</p>
+<h2>3. Données collectées sur notre site</h2>
+<h3>3.1 Quelles sont ces données ?</h3>
+<p>Nous collectons dans notre base de données diverses informations comme vos noms, prénoms, adresse mail, mot de passe, données de connexion, données de navigation.</p>
+<p>Le caractère obligatoire ou facultatif des données vous est signalé lors de la collecte par un astérisque. Certaines données sont collectées automatiquement du fait de vos actions sur le site mais elles restent alors anonymes. Elles servent alors à générer des mesures d'audience sur les pages consultées sur notre site.</p>
+<h3>3.2 Quand ?</h3>
+<p>Nous collectons les informations que vous nous fournissez notamment quand :</p>
+<ul>
+<li>vous adhérez à notre association</li>
+<li>vous vous inscrivez à notre Newsletter</li>
+<li>vous nous contactez</li>
+</ul>
+<h3>3.3 Finalités de la collecte des informations personnelles</h3>
+<p>Notre club d'astronomie est une association loi 1901, nous restreignons donc au maximum la collecte des données personnelles et ne les utilisons uniquement que pour revenir vers vous.</p>
+<p>Ces données personnelles ne pourront en aucun cas être transmises ou cédées à des tiers sans modification préalable de cette Politique de Confidentialité. Il faudra alors que vous redonniez votre accord pour cette nouvelle Politique de Confidentialité.</p>
+<p>Les destinataires des données personnelles recueillies peuvent être le secrétariat, la trésorerie et la présidence du Club d'Astronomie de Louviers.</p>
+<p>Enfin, le Club d'Astronomie de Louviers peut être amené à divulguer les données personnelles aux autorités judiciaires, aux forces de l'ordre ou à toute autorité lorsque cela est requis par la loi ou si nous sommes tenus au respect d'une obligation légale à laquelle nous sommes soumis.</p>
+<h3>3.4 Durée de conservation</h3>
+<p>Le Club d'Astronomie de Louviers conserve vos données personnelles aussi longtemps que cela nous est nécessaire pour la réalisation des finalités pour lesquelles elles ont été collectées.</p>
+<h2>4. Vos droits</h2>
+<p>Conformément à la loi « Informatique et libertés » du 6 janvier 1978 (art. 34), vous disposez d'un droit d'accès, de modification, de rectification et de suppression des données qui vous concernent. Pour exercer ces droits, vous pouvez :</p>
+<ul>
+<li>Contacter le webmaster du site en écrivant un mail à <a href="mailto:webmaster@astrolouviers.fr">webmaster@astrolouviers.fr</a></li>
+<li>Contacter l'association en écrivant à CAL, Mairie de Louviers, BP 621, 27406 LOUVIERS CEDEX</li>
+</ul>
+<p>Vous avez également le droit de porter une réclamation auprès de la CNIL (Commission Nationale de l'Informatique et des Libertés).</p>
+<h2>5. Sécurité</h2>
+<p>La sécurité est importante à nos yeux, aussi les risques d'interception ou de récupération de vos données par des tiers sont limités, mais nous ne pouvons le garantir. En nous transmettant des données personnelles, vous acceptez ce risque et, dans la limite de ce qui est autorisé par les lois en vigueur, nous ne pourrons être tenus pour responsables en cas de dommage direct ou indirect, de pertes, de coûts, que ce soit contractuel, délictuel, y compris par négligence, que vous pourriez subir en cas d'accès non autorisé, de perte ou d'altération de vos données.</p>`,
     },
   ];
   for (const page of pages) {

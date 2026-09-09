@@ -16,6 +16,7 @@ const imageUrl = directusAssetUrl(coverImage, 'width=600&height=400&fit=cover');
 <article class="card">
   {imageUrl && <img src={imageUrl} alt={title} loading="lazy" width="600" height="400" />}
   <div class="card-body">
+    <span class="card-tag">Actualité</span>
     <h3><a href={`/blog/${slug}/`}>{title}</a></h3>
     {
       publishedAt && (

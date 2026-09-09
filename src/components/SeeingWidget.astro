@@ -8,8 +8,12 @@ const SEEING_WIDGET_SRC =
 ---
 
 <div class="widget-card">
-  <h3>Seeing à Louviers</h3>
-  <div class="widget-seeing-frame">
+  <h3 class="widget-title-row">
+    <a href="https://www.meteoblue.com/fr/meteo/semaine/index" target="_blank" rel="noopener">
+      Seeing à Louviers
+    </a>
+  </h3>
+  <div class="widget-media">
     <iframe
       src={SEEING_WIDGET_SRC}
       title="Prévisions astronomiques (seeing) pour Louviers — meteoblue"
@@ -18,10 +22,4 @@ const SEEING_WIDGET_SRC =
       sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox"
     ></iframe>
   </div>
-  <p class="widget-credit">
-    <!-- DO NOT REMOVE THIS LINK -->
-    <a href="https://www.meteoblue.com/fr/meteo/semaine/index" target="_blank" rel="noopener">
-      meteoblue
-    </a>
-  </p>
 </div>

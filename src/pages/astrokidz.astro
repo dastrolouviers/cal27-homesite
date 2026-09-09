@@ -10,6 +10,7 @@ const page = pages.find((p) => p.data.slug === 'astrokidz');
   title={page?.data.seo_title ?? page?.data.title ?? 'AstroKidz'}
   description={page?.data.seo_description ??
     "Les activités d'astronomie du club dédiées aux enfants."}
+  theme="kidz"
 >
   <div class="container article-detail">
     <h1>{page?.data.title ?? 'AstroKidz'}</h1>

@@ -1,0 +1,68 @@
+---
+interface MapMarker {
+  lat: number;
+  lng: number;
+  label: string;
+  description: string;
+}
+
+// Coordonnées géocodées via OpenStreetMap Nominatim.
+// ⚠️ "Réunions" est positionné au niveau de la rue du Quai (numéro exact non
+// confirmé, voir README/docs). "Observation" pointe le centre de Surville,
+// à affiner si vous avez un lieu précis.
+const markers: MapMarker[] = [
+  {
+    lat: 49.2142251,
+    lng: 1.170777,
+    label: 'Réunions — Manoir de Bigard',
+    description: 'Rue du Quai, 27400 Louviers',
+  },
+  {
+    lat: 49.1957834,
+    lng: 1.1096749,
+    label: 'Observation — Surville',
+    description: "À l'écart de la pollution lumineuse de Louviers",
+  },
+];
+---
+
+<div id="club-map" class="club-map" data-markers={JSON.stringify(markers)}></div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script is:inline>
+  (function () {
+    function initClubMap() {
+      var el = document.getElementById('club-map');
+      if (!el || !window.L || el.dataset.mapInitialized) return;
+      el.dataset.mapInitialized = 'true';
+
+      var markers = JSON.parse(el.dataset.markers || '[]');
+      var map = window.L.map(el, { scrollWheelZoom: false }).setView(
+        [markers[0].lat, markers[0].lng],
+        11,
+      );
+      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+        maxZoom: 18,
+      }).addTo(map);
+
+      var group = [];
+      markers.forEach(function (m) {
+        var marker = window.L.marker([m.lat, m.lng]).addTo(map);
+        marker.bindPopup('<strong>' + m.label + '</strong><br>' + m.description);
+        group.push(marker);
+      });
+      if (group.length > 1) {
+        map.fitBounds(window.L.featureGroup(group).getBounds().pad(0.3));
+      }
+    }
+
+    if (window.L) {
+      initClubMap();
+    } else {
+      window.addEventListener('load', initClubMap);
+    }
+  })();
+</script>

@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pages = await getCollection('pages_statiques');
+const page = pages.find((p) => p.data.slug === 'politique-de-confidentialite');
+---
+
+<BaseLayout
+  title={page?.data.seo_title ?? page?.data.title ?? 'Politique de confidentialité'}
+  description={page?.data.seo_description ??
+    "Politique de confidentialité du Club d'Astronomie de Louviers."}
+>
+  <div class="container article-detail">
+    <h1>{page?.data.title ?? 'Politique de confidentialité'}</h1>
+    {
+      page ? (
+        <div class="prose" set:html={page.data.content} />
+      ) : (
+        <p>Le contenu de cette page sera bientôt disponible.</p>
+      )
+    }
+  </div>
+</BaseLayout>

@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+
+const now = new Date();
+const year = now.getFullYear();
+const month = now.getMonth();
+const today = now.getDate();
+
+const monthLabel = now.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+
+const evenements = await getCollection('evenements');
+const eventsByDay = new Map<number, { title: string; slug: string }[]>();
+for (const e of evenements) {
+  const d = new Date(e.data.date_debut);
+  if (d.getFullYear() === year && d.getMonth() === month) {
+    const list = eventsByDay.get(d.getDate()) ?? [];
+    list.push({ title: e.data.title, slug: e.data.slug });
+    eventsByDay.set(d.getDate(), list);
+  }
+}
+
+const firstOfMonth = new Date(year, month, 1);
+// Grille en semaine française : Lundi (0) → Dimanche (6)
+const firstWeekday = (firstOfMonth.getDay() + 6) % 7;
+const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+interface Cell {
+  day: number | null;
+  events: { title: string; slug: string }[];
+}
+const cells: Cell[] = [];
+for (let i = 0; i < firstWeekday; i++) cells.push({ day: null, events: [] });
+for (let d = 1; d <= daysInMonth; d++) cells.push({ day: d, events: eventsByDay.get(d) ?? [] });
+while (cells.length % 7 !== 0) cells.push({ day: null, events: [] });
+
+const weekdayLabels = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+---
+
+<div class="widget-card widget-card-calendar">
+  <h3>
+    <a href="/vie-du-club/calendrier/">Calendrier — {monthLabel}</a>
+  </h3>
+  <div class="mini-calendar">
+    <div class="mini-calendar-weekdays">
+      {weekdayLabels.map((w) => <span>{w}</span>)}
+    </div>
+    <div class="mini-calendar-grid">
+      {
+        cells.map((cell) => {
+          if (cell.day === null) {
+            return <span class="mini-calendar-cell mini-calendar-cell-empty" aria-hidden="true" />;
+          }
+          const isToday = cell.day === today;
+          const label = cell.events.map((e) => e.title).join(', ');
+          if (cell.events.length === 1) {
+            return (
+              <a
+                class:list={['mini-calendar-cell', 'has-event', isToday && 'is-today']}
+                href={`/vie-du-club/calendrier/${cell.events[0].slug}/`}
+                title={label}
+              >
+                {cell.day}
+              </a>
+            );
+          }
+          return (
+            <span
+              class:list={[
+                'mini-calendar-cell',
+                cell.events.length > 0 && 'has-event',
+                isToday && 'is-today',
+              ]}
+              title={label || undefined}
+            >
+              {cell.day}
+            </span>
+          );
+        })
+      }
+    </div>
+  </div>
+  <a href="/vie-du-club/calendrier/" class="widget-agenda-more">Voir tout le calendrier →</a>
+</div>
