@@ -1,0 +1,160 @@
+# Modèle de contenu
+
+Le contenu du site vit dans `src/content/` sous forme de fichiers Markdown
+(frontmatter YAML + corps Markdown), lus directement par les Content
+Collections d'Astro (`src/content.config.ts`). Il n'y a ni base de données
+ni CMS serveur : éditer le contenu, c'est modifier ces fichiers — à la main,
+ou via l'interface d'administration [Sveltia CMS](https://sveltiacms.app/)
+accessible sur `/admin`, qui committe directement sur GitHub.
+
+## Comment ça marche
+
+```
+Bénévole ──(interface /admin)──> commit sur GitHub (branche master)
+                                        │
+                          déclenche automatiquement
+                          le workflow "Deploy" (.github/workflows/deploy.yml)
+                                        │
+                          Astro build (lit src/content/ en local, aucun
+                          appel réseau nécessaire)
+                                        │
+                                        ▼
+                          Fichiers HTML statiques → VPS (rsync)
+```
+
+Chaque sauvegarde dans `/admin` est un commit Git normal : historique complet,
+retour arrière facile (`git revert`), aucune synchronisation à gérer.
+
+## Collections
+
+Chaque collection = un dossier `src/content/<nom>/`, un fichier `.md` par
+item. Le champ `status` (`draft` / `published`) contrôle la visibilité
+publique : seuls les items `published` sont pris en compte par les pages du
+site (le filtre est appliqué dans chaque page Astro, pas au niveau du
+chargement — voir `src/content.config.ts`).
+
+### `articles` (blog)
+
+| Champ                           | Type                   | Notes                                   |
+| ------------------------------- | ---------------------- | --------------------------------------- |
+| `status`                        | `draft` \| `published` |                                         |
+| `title`                         | string                 |                                         |
+| `excerpt`                       | text                   | optionnel, résumé affiché en liste      |
+| `cover_image`                   | image                  | optionnel                               |
+| `author`                        | string                 | optionnel, simple nom (pas de relation) |
+| `published_at`                  | datetime               | optionnel                               |
+| `seo_title` / `seo_description` | string / text          | optionnels                              |
+| corps du fichier                | Markdown               | contenu de l'article                    |
+
+URL : `/blog/[nom-du-fichier]/` — le nom du fichier (sans `.md`) sert de slug.
+
+### `evenements` (calendrier) — source : Google Agenda
+
+**Cette collection n'est pas éditable sur le site et n'apparaît pas dans
+`/admin`.** Les événements viennent du calendrier Google « Agenda club »,
+géré par le bureau, lu au build via son flux iCal public (aucune clé API :
+il suffit que le calendrier reste public). Voir `src/lib/calendar.ts` pour
+les identifiants et `src/lib/ical-loader.ts` pour le parseur.
+
+Pour ajouter/modifier une soirée : **on le fait dans Google Agenda**, nulle
+part ailleurs.
+
+| Champ                     | Origine iCal        | Notes                                                                                     |
+| ------------------------- | ------------------- | ----------------------------------------------------------------------------------------- |
+| `title`                   | `SUMMARY`           |                                                                                           |
+| `date_debut` / `date_fin` | `DTSTART` / `DTEND` | affichés en heure de Paris                                                                |
+| `lieu`                    | `LOCATION`          | lien vers OpenStreetMap généré automatiquement                                            |
+| `description`             | `DESCRIPTION`       | texte brut ; le bloc Google Meet (lien, téléphone, code PIN) est retiré avant publication |
+| `statut_evenement`        | `STATUS`            | `CONFIRMED`→confirmé, `TENTATIVE`→prévu, `CANCELLED`→annulé                               |
+| `journee_entiere`         | `VALUE=DATE`        | masque l'heure quand l'événement dure toute la journée                                    |
+| `uid`                     | `UID`               | identifiant Google                                                                        |
+
+URL : `/vie-du-club/calendrier/[date-titre]/` (ex.
+`/vie-du-club/calendrier/2026-05-22-formation-goto/`).
+
+Deux limites à connaître :
+
+- **Événements récurrents** : le parseur ne développe pas les `RRULE`. Si le
+  bureau crée un événement récurrent, seule la première occurrence
+  s'affichera — un avertissement apparaît alors dans les logs de build.
+  Créez plutôt des événements individuels.
+- **Fraîcheur** : le site étant statique, une modification de l'agenda
+  n'apparaît qu'au build suivant. Un rebuild automatique tourne chaque nuit
+  (voir `.github/workflows/deploy.yml`) ; pour une mise à jour immédiate,
+  lancez le workflow _Deploy_ à la main depuis l'onglet Actions.
+- **Annulations** : utilisez la fonction « annuler » de Google Agenda plutôt
+  que d'écrire « annulé » dans le titre — sinon le site continue d'afficher
+  l'événement comme confirmé.
+
+### `membres_bureau`
+
+| Champ                         | Type                   | Notes                              |
+| ----------------------------- | ---------------------- | ---------------------------------- |
+| `status`                      | `draft` \| `published` | permet de masquer un ancien membre |
+| `nom` / `prenom` / `fonction` | string                 |                                    |
+| `photo`                       | image                  | optionnel                          |
+| `email`                       | string                 | optionnel                          |
+| `ordre_affichage`             | number                 | tri manuel                         |
+| corps du fichier              | Markdown               | biographie, optionnel              |
+
+### `materiel`
+
+| Champ            | Type                   | Notes                  |
+| ---------------- | ---------------------- | ---------------------- |
+| `status`         | `draft` \| `published` |                        |
+| `nom`            | string                 |                        |
+| `categorie`      | string                 | optionnel              |
+| `photo`          | image                  | optionnel              |
+| `disponible`     | boolean                |                        |
+| `quantite`       | number                 | optionnel              |
+| corps du fichier | Markdown               | description, optionnel |
+
+### `galerie`
+
+Un item = un album (pas de collection séparée pour les photos : elles sont
+imbriquées directement dans l'album, plus simple qu'une relation).
+
+| Champ         | Type                          | Notes                  |
+| ------------- | ----------------------------- | ---------------------- |
+| `status`      | `draft` \| `published`        |                        |
+| `titre`       | string                        |                        |
+| `date`        | datetime                      | optionnel              |
+| `evenement`   | string                        | optionnel, texte libre |
+| `cover_image` | image                         | optionnel              |
+| `photos`      | liste de `{ image, legende }` |                        |
+
+### `pages_statiques`
+
+Pages à slug fixe, correspondant chacune à une route précise du site.
+**Création désactivée** dans `/admin` (`create: false`) : ce sont des
+emplacements fixes, pas une collection libre. Slugs utilisés par le site :
+`qui-sommes-nous`, `statuts`, `adhesion`, `contact`, `astrokidz`,
+`politique-de-confidentialite`.
+
+| Champ                           | Type                   | Notes              |
+| ------------------------------- | ---------------------- | ------------------ |
+| `status`                        | `draft` \| `published` |                    |
+| `title`                         | string                 |                    |
+| `seo_title` / `seo_description` | string / text          | optionnels         |
+| corps du fichier                | Markdown               | contenu de la page |
+
+## Images
+
+Les images uploadées depuis `/admin` sont enregistrées dans
+`public/images/uploads/` et **committées dans le dépôt Git** (pas de
+stockage externe). Avantage : zéro service supplémentaire à gérer.
+Inconvénient à surveiller dans la durée : le dépôt grossit avec chaque
+image ajoutée — compressez les photos avant upload si possible.
+
+## Permissions
+
+Il n'y a pas de rôles fins (Rédacteur/Éditeur) comme un CMS classique
+aurait pu en offrir : l'authentification se fait par **jeton d'accès
+personnel GitHub** (Personal Access Token), qui donne un accès en écriture
+complet au dépôt à quiconque le détient. Voir le README pour la procédure
+de création d'un jeton et la liste des personnes à qui en donner un.
+
+C'est un compromis assumé pour rester simple : convient à une petite
+équipe de confiance (bureau de l'association), mais si le nombre de
+bénévoles éditeurs grandit significativement, il faudra reconsidérer
+(ex: GitHub OAuth App avec accès scoped, ou retour à un vrai CMS).

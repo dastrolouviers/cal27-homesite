@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getEntry, getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import EvenementCard from '../components/EvenementCard.astro';
@@ -8,8 +8,13 @@ import SeeingWidget from '../components/SeeingWidget.astro';
 import SunWidget from '../components/SunWidget.astro';
 import CalendarWidget from '../components/CalendarWidget.astro';
 
-const pages = await getCollection('pages_statiques');
-const aPropos = pages.find((p) => p.data.slug === 'qui-sommes-nous');
+// Adhésion et paiement de la cotisation gérés par la plateforme Yapla,
+// externe au site (pas de traitement de paiement ici).
+const YAPLA_URL = 'https://club-d-astronomie-de-louviers.s2.yapla.com/fr/espace-membres';
+
+const aProposEntry = await getEntry('pages_statiques', 'qui-sommes-nous');
+const aPropos = aProposEntry?.data.status === 'published' ? aProposEntry : undefined;
+const AProposContent = aPropos ? (await render(aPropos)).Content : undefined;
 
 const facts = [
   { num: '2003', label: 'Année de création du club' },
@@ -18,17 +23,14 @@ const facts = [
   { num: 'Gratuit', label: 'Prêt de matériel aux adhérents' },
 ];
 
-const articles = (await getCollection('articles'))
-  .sort(
-    (a, b) =>
-      new Date(b.data.published_at ?? 0).getTime() - new Date(a.data.published_at ?? 0).getTime(),
-  )
+const articles = (await getCollection('articles', ({ data }) => data.status === 'published'))
+  .sort((a, b) => (b.data.published_at?.getTime() ?? 0) - (a.data.published_at?.getTime() ?? 0))
   .slice(0, 3);
 
 const now = Date.now();
 const evenements = (await getCollection('evenements'))
-  .filter((e) => new Date(e.data.date_debut).getTime() >= now)
-  .sort((a, b) => new Date(a.data.date_debut).getTime() - new Date(b.data.date_debut).getTime())
+  .filter((e) => e.data.date_debut.getTime() >= now)
+  .sort((a, b) => a.data.date_debut.getTime() - b.data.date_debut.getTime())
   .slice(0, 3);
 ---
 
@@ -46,7 +48,7 @@ const evenements = (await getCollection('evenements'))
           de soirées d'observation et d'un service de prêt de matériel gratuit.
         </p>
         <div class="cta-row">
-          <a class="btn" href="/vie-du-club/adhesion/">Devenir membre</a>
+          <a class="btn" href={YAPLA_URL} target="_blank" rel="noopener">Devenir membre</a>
           <a class="btn btn-ghost" href="/blog/">Voir les actualités</a>
         </div>
       </div>
@@ -70,8 +72,10 @@ const evenements = (await getCollection('evenements'))
     <div class="about-grid">
       <div>
         {
-          aPropos ? (
-            <div class="prose" set:html={aPropos.data.content} />
+          AProposContent ? (
+            <div class="prose">
+              <AProposContent />
+            </div>
           ) : (
             <>
               <p>
@@ -114,7 +118,7 @@ const evenements = (await getCollection('evenements'))
           <h3>Adhésion</h3>
           <p>Rejoignez le club en quelques minutes et profitez du matériel prêté gratuitement.</p>
         </div>
-        <a href="/vie-du-club/adhesion/" class="btn">Devenir membre</a>
+        <a href={YAPLA_URL} target="_blank" rel="noopener" class="btn">Devenir membre</a>
       </div>
       <div class="kidz-teaser">
         <div>
@@ -139,7 +143,7 @@ const evenements = (await getCollection('evenements'))
       {
         articles.map((a) => (
           <ArticleCard
-            slug={a.data.slug}
+            slug={a.id}
             title={a.data.title}
             excerpt={a.data.excerpt}
             coverImage={a.data.cover_image}
@@ -156,27 +160,24 @@ const evenements = (await getCollection('evenements'))
       <h2>Prochains rendez-vous</h2>
       <p class="section-lede">Les prochaines soirées d'observation et rendez-vous du club.</p>
     </div>
-    <div class="rdv-grid">
-      <CalendarWidget />
-      <div>
-        {evenements.length === 0 && <p>Aucun événement à venir pour le moment.</p>}
-        <div class="card-grid">
-          {
-            evenements.map((e) => (
-              <EvenementCard
-                slug={e.data.slug}
-                title={e.data.title}
-                dateDebut={e.data.date_debut}
-                lieu={e.data.lieu}
-                statutEvenement={e.data.statut_evenement}
-                image={e.data.image}
-              />
-            ))
-          }
-        </div>
-        <p><a href="/vie-du-club/calendrier/">Voir tout le calendrier →</a></p>
-      </div>
+    <CalendarWidget />
+
+    {evenements.length === 0 && <p>Aucun événement à venir pour le moment.</p>}
+    <div class="card-grid">
+      {
+        evenements.map((e) => (
+          <EvenementCard
+            slug={e.id}
+            title={e.data.title}
+            dateDebut={e.data.date_debut}
+            lieu={e.data.lieu}
+            statutEvenement={e.data.statut_evenement}
+            journeeEntiere={e.data.journee_entiere}
+          />
+        ))
+      }
     </div>
+    <p><a href="/vie-du-club/calendrier/">Voir tout le calendrier →</a></p>
   </section>
 
   <section class="container">

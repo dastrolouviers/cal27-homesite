@@ -1,10 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { directusAssetUrl } from '../../../lib/directus';
 
-const materiel = (await getCollection('materiel')).sort((a, b) =>
-  a.data.nom.localeCompare(b.data.nom, 'fr'),
+const materielBrut = (
+  await getCollection('materiel', ({ data }) => data.status === 'published')
+).sort((a, b) => a.data.nom.localeCompare(b.data.nom, 'fr'));
+
+const materiel = await Promise.all(
+  materielBrut.map(async (item) => ({ data: item.data, Content: (await render(item)).Content })),
 );
 ---
 
@@ -21,24 +24,23 @@ const materiel = (await getCollection('materiel')).sort((a, b) =>
     {materiel.length === 0 && <p>Aucun matériel référencé pour le moment.</p>}
     <div class="card-grid">
       {
-        materiel.map((item) => {
-          const photoUrl = directusAssetUrl(item.data.photo, 'width=500&height=350&fit=cover');
-          return (
-            <article class="card">
-              {photoUrl && (
-                <img src={photoUrl} alt={item.data.nom} loading="lazy" width="500" height="350" />
-              )}
-              <div class="card-body">
-                <p class={`badge ${item.data.disponible ? 'badge-confirme' : 'badge-complet'}`}>
-                  {item.data.disponible ? 'Disponible' : 'Emprunté'}
-                </p>
-                <h3>{item.data.nom}</h3>
-                {item.data.categorie && <p class="card-meta">{item.data.categorie}</p>}
-                {item.data.description && <p>{item.data.description}</p>}
+        materiel.map(({ data: item, Content }) => (
+          <article class="card">
+            {item.photo && (
+              <img src={item.photo} alt={item.nom} loading="lazy" width="500" height="350" />
+            )}
+            <div class="card-body">
+              <p class={`badge ${item.disponible ? 'badge-confirme' : 'badge-complet'}`}>
+                {item.disponible ? 'Disponible' : 'Emprunté'}
+              </p>
+              <h3>{item.nom}</h3>
+              {item.categorie && <p class="card-meta">{item.categorie}</p>}
+              <div class="prose">
+                <Content />
               </div>
-            </article>
-          );
-        })
+            </div>
+          </article>
+        ))
       }
     </div>
   </div>

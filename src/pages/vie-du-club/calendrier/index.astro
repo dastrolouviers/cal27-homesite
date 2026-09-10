@@ -2,23 +2,36 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import EvenementCard from '../../../components/EvenementCard.astro';
+import CalendarWidget from '../../../components/CalendarWidget.astro';
+import { CLUB_CALENDAR_PUBLIC_URL } from '../../../lib/calendar';
 
 const now = Date.now();
 const all = await getCollection('evenements');
 const upcoming = all
-  .filter((e) => new Date(e.data.date_debut).getTime() >= now)
-  .sort((a, b) => new Date(a.data.date_debut).getTime() - new Date(b.data.date_debut).getTime());
+  .filter((e) => e.data.date_debut.getTime() >= now)
+  .sort((a, b) => a.data.date_debut.getTime() - b.data.date_debut.getTime());
 const past = all
-  .filter((e) => new Date(e.data.date_debut).getTime() < now)
-  .sort((a, b) => new Date(b.data.date_debut).getTime() - new Date(a.data.date_debut).getTime());
+  .filter((e) => e.data.date_debut.getTime() < now)
+  .sort((a, b) => b.data.date_debut.getTime() - a.data.date_debut.getTime())
+  .slice(0, 12);
 ---
 
 <BaseLayout
   title="Calendrier"
-  description="Soirées d'observation et événements du club d'astronomie CAL27."
+  description="Soirées d'observation, réunions et événements du Club d'Astronomie de Louviers."
 >
   <div class="container">
-    <h1>Calendrier</h1>
+    <div class="section-head">
+      <h1>Calendrier</h1>
+      <p class="section-lede">
+        Toutes nos soirées d'observation et réunions. Vous pouvez aussi
+        <a href={CLUB_CALENDAR_PUBLIC_URL} target="_blank" rel="noopener">
+          ajouter ce calendrier à votre agenda
+        </a>.
+      </p>
+    </div>
+
+    <CalendarWidget />
 
     <h2>À venir</h2>
     {upcoming.length === 0 && <p>Aucun événement programmé pour le moment.</p>}
@@ -26,12 +39,12 @@ const past = all
       {
         upcoming.map((e) => (
           <EvenementCard
-            slug={e.data.slug}
+            slug={e.id}
             title={e.data.title}
             dateDebut={e.data.date_debut}
             lieu={e.data.lieu}
             statutEvenement={e.data.statut_evenement}
-            image={e.data.image}
+            journeeEntiere={e.data.journee_entiere}
           />
         ))
       }
@@ -44,12 +57,12 @@ const past = all
           <div class="card-grid">
             {past.map((e) => (
               <EvenementCard
-                slug={e.data.slug}
+                slug={e.id}
                 title={e.data.title}
                 dateDebut={e.data.date_debut}
                 lieu={e.data.lieu}
                 statutEvenement={e.data.statut_evenement}
-                image={e.data.image}
+                journeeEntiere={e.data.journee_entiere}
               />
             ))}
           </div>

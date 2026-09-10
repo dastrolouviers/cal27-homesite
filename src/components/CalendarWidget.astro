@@ -1,83 +1,25 @@
 ---
-import { getCollection } from 'astro:content';
-
-const now = new Date();
-const year = now.getFullYear();
-const month = now.getMonth();
-const today = now.getDate();
-
-const monthLabel = now.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
-
-const evenements = await getCollection('evenements');
-const eventsByDay = new Map<number, { title: string; slug: string }[]>();
-for (const e of evenements) {
-  const d = new Date(e.data.date_debut);
-  if (d.getFullYear() === year && d.getMonth() === month) {
-    const list = eventsByDay.get(d.getDate()) ?? [];
-    list.push({ title: e.data.title, slug: e.data.slug });
-    eventsByDay.set(d.getDate(), list);
-  }
-}
-
-const firstOfMonth = new Date(year, month, 1);
-// Grille en semaine française : Lundi (0) → Dimanche (6)
-const firstWeekday = (firstOfMonth.getDay() + 6) % 7;
-const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-interface Cell {
-  day: number | null;
-  events: { title: string; slug: string }[];
-}
-const cells: Cell[] = [];
-for (let i = 0; i < firstWeekday; i++) cells.push({ day: null, events: [] });
-for (let d = 1; d <= daysInMonth; d++) cells.push({ day: d, events: eventsByDay.get(d) ?? [] });
-while (cells.length % 7 !== 0) cells.push({ day: null, events: [] });
-
-const weekdayLabels = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+// Calendrier Google du club (géré directement par le bureau, indépendamment
+// du contenu du site). Remplace l'ancien mini-calendrier généré à partir de
+// la collection "evenements".
+const GOOGLE_CALENDAR_SRC =
+  'https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=Europe%2FParis&showPrint=0&src=Y18yOGI1YjZmYmVmOTU2ZTViNTAzN2RiZDdkYTBlY2NhMGU4YjI3ZWVjNzNlNTc5NDA2YzY1MDgyYzJkZWRhMzljQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=aHQzamxmYWFjNWxmZDYyNjN1bGZoNHRxbDhAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&color=%239e69af&color=%23b39ddb';
 ---
 
 <div class="widget-card widget-card-calendar">
   <h3>
-    <a href="/vie-du-club/calendrier/">Calendrier — {monthLabel}</a>
+    <a
+      href="https://calendar.google.com/calendar/u/0?cid=Y18yOGI1YjZmYmVmOTU2ZTViNTAzN2RiZDdkYTBlY2NhMGU4YjI3ZWVjNzNlNTc5NDA2YzY1MDgyYzJkZWRhMzljQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20"
+      target="_blank"
+      rel="noopener"
+    >
+      Calendrier
+    </a>
   </h3>
-  <div class="mini-calendar">
-    <div class="mini-calendar-weekdays">
-      {weekdayLabels.map((w) => <span>{w}</span>)}
-    </div>
-    <div class="mini-calendar-grid">
-      {
-        cells.map((cell) => {
-          if (cell.day === null) {
-            return <span class="mini-calendar-cell mini-calendar-cell-empty" aria-hidden="true" />;
-          }
-          const isToday = cell.day === today;
-          const label = cell.events.map((e) => e.title).join(', ');
-          if (cell.events.length === 1) {
-            return (
-              <a
-                class:list={['mini-calendar-cell', 'has-event', isToday && 'is-today']}
-                href={`/vie-du-club/calendrier/${cell.events[0].slug}/`}
-                title={label}
-              >
-                {cell.day}
-              </a>
-            );
-          }
-          return (
-            <span
-              class:list={[
-                'mini-calendar-cell',
-                cell.events.length > 0 && 'has-event',
-                isToday && 'is-today',
-              ]}
-              title={label || undefined}
-            >
-              {cell.day}
-            </span>
-          );
-        })
-      }
-    </div>
+  <div class="widget-calendar-frame">
+    <iframe
+      src={GOOGLE_CALENDAR_SRC}
+      title="Calendrier Google du Club d'Astronomie de Louviers"
+      loading="lazy"></iframe>
   </div>
-  <a href="/vie-du-club/calendrier/" class="widget-agenda-more">Voir tout le calendrier →</a>
 </div>

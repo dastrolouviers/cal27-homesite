@@ -25,16 +25,17 @@ Exemples :
 
 ```
 feat(galerie): affiche les albums triés par date
-fix(directus-loader): gère l'absence de DIRECTUS_TOKEN
+fix(calendrier): corrige le tri des événements passés
 chore(deps): met à jour astro vers 5.2.0
-docs(readme): documente la sauvegarde PostgreSQL
+docs(readme): documente la sauvegarde du dépôt
 ```
 
 ## Workflow
 
-1. Créez une branche depuis `main`.
+1. Créez une branche depuis `master`.
 2. Committez avec la convention ci-dessus.
 3. Ouvrez une pull request : le workflow `CI` (lint, vérification des types,
    build) doit passer avant de merger.
-4. Au merge sur `main`, le workflow `Deploy` build et déploie automatiquement
-   le site en production.
+4. Au merge sur `master`, le workflow `Deploy` build et déploie
+   automatiquement le site en production — que le commit vienne de vous ou
+   d'un bénévole ayant modifié du contenu via `/admin`.

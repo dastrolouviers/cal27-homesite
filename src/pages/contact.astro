@@ -1,9 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const pages = await getCollection('pages_statiques');
-const page = pages.find((p) => p.data.slug === 'contact');
+const entry = await getEntry('pages_statiques', 'contact');
+const page = entry?.data.status === 'published' ? entry : undefined;
+const Content = page ? (await render(page)).Content : undefined;
 ---
 
 <BaseLayout
@@ -13,8 +14,10 @@ const page = pages.find((p) => p.data.slug === 'contact');
   <div class="container article-detail">
     <h1>{page?.data.title ?? 'Contact'}</h1>
     {
-      page ? (
-        <div class="prose" set:html={page.data.content} />
+      Content ? (
+        <div class="prose">
+          <Content />
+        </div>
       ) : (
         <p>
           Pour toute question, écrivez-nous à{' '}

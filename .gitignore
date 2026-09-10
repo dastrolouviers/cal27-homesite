@@ -9,7 +9,6 @@ dist/
 .env
 .env.*
 !.env.example
-!directus/.env.example
 
 # logs
 npm-debug.log*

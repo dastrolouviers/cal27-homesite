@@ -13,11 +13,7 @@
     "lint": "eslint . --ext .ts,.astro",
     "lint:fix": "eslint . --ext .ts,.astro --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "cms:up": "docker compose -f directus/docker-compose.yml --env-file directus/.env up -d",
-    "cms:down": "docker compose -f directus/docker-compose.yml --env-file directus/.env down",
-    "cms:logs": "docker compose -f directus/docker-compose.yml --env-file directus/.env logs -f directus",
-    "cms:seed": "node scripts/seed-directus.mjs"
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "astro": "^5.1.0"

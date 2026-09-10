@@ -1,28 +1,25 @@
 ---
-import { directusAssetUrl } from '../lib/directus';
-
 interface Props {
   slug: string;
   title: string;
   excerpt?: string | null;
   coverImage?: string | null;
-  publishedAt?: string | null;
+  publishedAt?: Date | null;
 }
 
 const { slug, title, excerpt, coverImage, publishedAt } = Astro.props;
-const imageUrl = directusAssetUrl(coverImage, 'width=600&height=400&fit=cover');
 ---
 
 <article class="card">
-  {imageUrl && <img src={imageUrl} alt={title} loading="lazy" width="600" height="400" />}
+  {coverImage && <img src={coverImage} alt={title} loading="lazy" width="600" height="400" />}
   <div class="card-body">
     <span class="card-tag">Actualité</span>
     <h3><a href={`/blog/${slug}/`}>{title}</a></h3>
     {
       publishedAt && (
         <p class="card-meta">
-          <time datetime={publishedAt}>
-            {new Date(publishedAt).toLocaleDateString('fr-FR', {
+          <time datetime={publishedAt.toISOString()}>
+            {publishedAt.toLocaleDateString('fr-FR', {
               day: 'numeric',
               month: 'long',
               year: 'numeric',

@@ -2,10 +2,18 @@ name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [master]
+    # Le contenu (src/content/) est commité sur cette branche par l'admin
+    # Sveltia CMS (/admin) tout comme par vous en local : chaque modification
+    # de contenu déclenche donc automatiquement ce déploiement.
+  schedule:
+    # Les événements viennent du calendrier Google, lu au build : sans
+    # reconstruction périodique, une modification de l'agenda n'apparaîtrait
+    # jamais sur le site. Rebuild quotidien à 4h05 UTC.
+    - cron: '5 4 * * *'
   workflow_dispatch:
     # Permet de relancer un déploiement manuellement depuis l'onglet Actions,
-    # par exemple après une modification de contenu dans Directus.
+    # par exemple juste après avoir ajouté un événement dans Google Agenda.
 
 jobs:
   deploy:
@@ -26,8 +34,6 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          DIRECTUS_URL: ${{ secrets.DIRECTUS_URL }}
-          DIRECTUS_TOKEN: ${{ secrets.DIRECTUS_TOKEN }}
           SITE_URL: ${{ vars.SITE_URL }}
 
       - name: Configure SSH agent

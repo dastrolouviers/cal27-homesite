@@ -3,9 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 
-const articles = (await getCollection('articles')).sort(
-  (a, b) =>
-    new Date(b.data.published_at ?? 0).getTime() - new Date(a.data.published_at ?? 0).getTime(),
+const articles = (await getCollection('articles', ({ data }) => data.status === 'published')).sort(
+  (a, b) => (b.data.published_at?.getTime() ?? 0) - (a.data.published_at?.getTime() ?? 0),
 );
 ---
 
@@ -17,7 +16,7 @@ const articles = (await getCollection('articles')).sort(
       {
         articles.map((a) => (
           <ArticleCard
-            slug={a.data.slug}
+            slug={a.id}
             title={a.data.title}
             excerpt={a.data.excerpt}
             coverImage={a.data.cover_image}

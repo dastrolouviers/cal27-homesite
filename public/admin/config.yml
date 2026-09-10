@@ -1,0 +1,90 @@
+backend:
+  name: github
+  repo: dlepenven/cal27-homesite
+  branch: master
+
+media_folder: 'public/images/uploads'
+public_folder: '/images/uploads'
+
+collections:
+  - name: articles
+    label: Articles (Blog)
+    folder: src/content/articles
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Statut, name: status, widget: select, options: [draft, published], default: draft }
+      - { label: Titre, name: title, widget: string }
+      - { label: Résumé, name: excerpt, widget: text, required: false }
+      - { label: Image de couverture, name: cover_image, widget: image, required: false }
+      - { label: Auteur, name: author, widget: string, required: false }
+      - { label: Date de publication, name: published_at, widget: datetime, required: false }
+      - { label: Titre SEO, name: seo_title, widget: string, required: false }
+      - { label: Description SEO, name: seo_description, widget: text, required: false }
+      - { label: Contenu, name: body, widget: markdown }
+
+  - name: membres_bureau
+    label: Le bureau
+    folder: src/content/membres_bureau
+    create: true
+    slug: '{{prenom}}-{{nom}}'
+    fields:
+      - { label: Statut, name: status, widget: select, options: [draft, published], default: draft }
+      - { label: Nom, name: nom, widget: string }
+      - { label: Prénom, name: prenom, widget: string }
+      - { label: Fonction, name: fonction, widget: string }
+      - { label: Photo, name: photo, widget: image, required: false }
+      - { label: Email, name: email, widget: string, required: false }
+      - {
+          label: Ordre d'affichage,
+          name: ordre_affichage,
+          widget: number,
+          required: false,
+          value_type: int,
+        }
+      - { label: Biographie, name: body, widget: markdown, required: false }
+
+  - name: materiel
+    label: Matériel
+    folder: src/content/materiel
+    create: true
+    slug: '{{nom}}'
+    fields:
+      - { label: Statut, name: status, widget: select, options: [draft, published], default: draft }
+      - { label: Nom, name: nom, widget: string }
+      - { label: Catégorie, name: categorie, widget: string, required: false }
+      - { label: Photo, name: photo, widget: image, required: false }
+      - { label: Disponible, name: disponible, widget: boolean, default: true }
+      - { label: Quantité, name: quantite, widget: number, required: false, value_type: int }
+      - { label: Description, name: body, widget: markdown, required: false }
+
+  - name: galerie
+    label: Galerie
+    folder: src/content/galerie
+    create: true
+    slug: '{{titre}}'
+    fields:
+      - { label: Statut, name: status, widget: select, options: [draft, published], default: draft }
+      - { label: "Titre de l'album", name: titre, widget: string }
+      - { label: Date, name: date, widget: datetime, required: false }
+      - { label: Événement lié, name: evenement, widget: string, required: false }
+      - { label: Image de couverture, name: cover_image, widget: image, required: false }
+      - label: Photos
+        name: photos
+        widget: list
+        required: false
+        fields:
+          - { label: Image, name: image, widget: image }
+          - { label: Légende, name: legende, widget: string, required: false }
+
+  - name: pages_statiques
+    label: Pages statiques
+    folder: src/content/pages_statiques
+    create: false
+    slug: '{{slug}}'
+    fields:
+      - { label: Statut, name: status, widget: select, options: [draft, published], default: draft }
+      - { label: Titre, name: title, widget: string }
+      - { label: Titre SEO, name: seo_title, widget: string, required: false }
+      - { label: Description SEO, name: seo_description, widget: text, required: false }
+      - { label: Contenu, name: body, widget: markdown }

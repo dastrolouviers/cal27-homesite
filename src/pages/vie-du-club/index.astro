@@ -1,7 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { directusAssetUrl } from '../../lib/directus';
 
 const sections = [
   {
@@ -26,8 +25,12 @@ const sections = [
   },
 ];
 
-const membres = (await getCollection('membres_bureau')).sort(
-  (a, b) => (a.data.ordre_affichage ?? 0) - (b.data.ordre_affichage ?? 0),
+const membresBrut = (
+  await getCollection('membres_bureau', ({ data }) => data.status === 'published')
+).sort((a, b) => (a.data.ordre_affichage ?? 0) - (b.data.ordre_affichage ?? 0));
+
+const membres = await Promise.all(
+  membresBrut.map(async (m) => ({ data: m.data, Content: (await render(m)).Content })),
 );
 ---
 
@@ -56,28 +59,20 @@ const membres = (await getCollection('membres_bureau')).sort(
     {membres.length === 0 && <p>Composition du bureau à venir.</p>}
     <div class="card-grid">
       {
-        membres.map((m) => {
-          const photoUrl = directusAssetUrl(m.data.photo, 'width=300&height=300&fit=cover');
-          return (
-            <div class="card member-card">
-              {photoUrl && (
-                <img
-                  src={photoUrl}
-                  alt={`${m.data.prenom} ${m.data.nom}`}
-                  width="300"
-                  height="300"
-                />
-              )}
-              <div class="card-body">
-                <h3>
-                  {m.data.prenom} {m.data.nom}
-                </h3>
-                <p class="card-meta">{m.data.fonction}</p>
-                {m.data.bio && <p>{m.data.bio}</p>}
+        membres.map(({ data: m, Content }) => (
+          <div class="card member-card">
+            {m.photo && <img src={m.photo} alt={`${m.prenom} ${m.nom}`} width="300" height="300" />}
+            <div class="card-body">
+              <h3>
+                {m.prenom} {m.nom}
+              </h3>
+              <p class="card-meta">{m.fonction}</p>
+              <div class="prose">
+                <Content />
               </div>
             </div>
-          );
-        })
+          </div>
+        ))
       }
     </div>
   </div>

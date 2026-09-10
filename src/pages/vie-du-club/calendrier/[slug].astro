@@ -1,48 +1,41 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { directusAssetUrl } from '../../../lib/directus';
+import { formatEventDate, formatEventTime, isSameParisDay } from '../../../lib/format-date';
+import { CLUB_CALENDAR_PUBLIC_URL } from '../../../lib/calendar';
 
 export async function getStaticPaths() {
   const evenements = await getCollection('evenements');
   return evenements.map((evenement) => ({
-    params: { slug: evenement.data.slug },
+    params: { slug: evenement.id },
     props: { evenement },
   }));
 }
 
 const { evenement } = Astro.props;
-const {
-  title,
-  date_debut,
-  date_fin,
-  lieu,
-  description,
-  meteo_prevue,
-  statut_evenement,
-  places_max,
-  inscription_requise,
-  image,
-} = evenement.data;
-const imageUrl = directusAssetUrl(image, 'width=1200');
+const { title, date_debut, date_fin, lieu, description, statut_evenement, journee_entiere } =
+  evenement.data;
 
 const statutLabels: Record<string, string> = {
   prevu: 'Prévu',
   confirme: 'Confirmé',
   annule: 'Annulé',
-  complet: 'Complet',
 };
 
-const dateOptions: Intl.DateTimeFormatOptions = {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit',
-};
+// Une fin le même jour n'affiche que l'heure ("de 19:30 à 22:30"), sinon la
+// date complète.
+const finAffichee = date_fin
+  ? isSameParisDay(date_debut, date_fin)
+    ? formatEventTime(date_fin)
+    : formatEventDate(date_fin, journee_entiere)
+  : null;
+
+const mapsUrl = lieu
+  ? `https://www.openstreetmap.org/search?query=${encodeURIComponent(lieu)}`
+  : null;
 ---
 
-<BaseLayout title={title} description={description} image={imageUrl}>
+<BaseLayout title={title} description={description.slice(0, 160) || `${title} — ${lieu}`}>
   <article class="container article-detail">
     <p class={`badge badge-${statut_evenement}`}>
       {statutLabels[statut_evenement] ?? statut_evenement}
@@ -52,46 +45,43 @@ const dateOptions: Intl.DateTimeFormatOptions = {
       <div>
         <dt>Date</dt>
         <dd>
-          <time datetime={date_debut}>
-            {new Date(date_debut).toLocaleDateString('fr-FR', dateOptions)}
+          <time datetime={date_debut.toISOString()}>
+            {formatEventDate(date_debut, journee_entiere)}
           </time>
           {
-            date_fin && (
+            finAffichee && !journee_entiere && (
               <>
-                {' — '}
-                <time datetime={date_fin}>
-                  {new Date(date_fin).toLocaleDateString('fr-FR', dateOptions)}
-                </time>
+                {' → '}
+                <time datetime={date_fin?.toISOString()}>{finAffichee}</time>
               </>
             )
           }
         </dd>
       </div>
-      <div>
-        <dt>Lieu</dt>
-        <dd>{lieu}</dd>
-      </div>
       {
-        meteo_prevue && (
+        lieu && (
           <div>
-            <dt>Météo prévue</dt>
-            <dd>{meteo_prevue}</dd>
-          </div>
-        )
-      }
-      {
-        places_max && (
-          <div>
-            <dt>Places</dt>
+            <dt>Lieu</dt>
             <dd>
-              {places_max}
-              {inscription_requise ? ' (inscription requise)' : ''}
+              {lieu}
+              {mapsUrl && (
+                <>
+                  {' — '}
+                  <a href={mapsUrl} target="_blank" rel="noopener">
+                    voir sur la carte
+                  </a>
+                </>
+              )}
             </dd>
           </div>
         )
       }
     </dl>
-    {imageUrl && <img src={imageUrl} alt={title} />}
-    {description && <div class="prose" set:html={description} />}
+    {description && <div class="event-description">{description}</div>}
+    <p>
+      <a href={CLUB_CALENDAR_PUBLIC_URL} target="_blank" rel="noopener">
+        Ajouter le calendrier du club à votre agenda →
+      </a>
+    </p>
   </article>
 </BaseLayout>
