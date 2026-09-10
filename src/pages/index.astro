@@ -6,6 +6,7 @@ import EvenementCard from '../components/EvenementCard.astro';
 import MoonPhaseWidget from '../components/MoonPhaseWidget.astro';
 import SeeingWidget from '../components/SeeingWidget.astro';
 import SunWidget from '../components/SunWidget.astro';
+import KpWidget from '../components/KpWidget.astro';
 import CalendarWidget from '../components/CalendarWidget.astro';
 
 // Adhésion et paiement de la cotisation gérés par la plateforme Yapla,
@@ -60,6 +61,10 @@ const evenements = (await getCollection('evenements'))
         height="220"
       />
     </div>
+    <p class="hero-credit">
+      Dentelles du Cygne —
+      <a href="https://lepenven.fr/photos/" target="_blank" rel="noopener">David Le Penven</a>
+    </p>
   </section>
 
   <section class="container">
@@ -148,6 +153,7 @@ const evenements = (await getCollection('evenements'))
             excerpt={a.data.excerpt}
             coverImage={a.data.cover_image}
             publishedAt={a.data.published_at}
+            categorie={a.data.categorie}
           />
         ))
       }
@@ -189,6 +195,7 @@ const evenements = (await getCollection('evenements'))
       <MoonPhaseWidget />
       <SeeingWidget />
       <SunWidget />
+      <KpWidget />
     </div>
   </section>
 

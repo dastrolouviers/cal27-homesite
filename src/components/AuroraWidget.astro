@@ -1,0 +1,34 @@
+---
+// Prévision d'aurores boréales du NOAA Space Weather Prediction Center
+// (modèle OVATION, réactualisée toutes les ~30 min). Produit du gouvernement
+// américain : domaine public, pas de clé API, lien direct.
+// Vue polaire : l'Europe apparaît sur le bord droit du globe.
+const AURORA_IMAGE_URL =
+  'https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.jpg';
+---
+
+<div class="widget-card">
+  <h3>
+    <a
+      href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast"
+      target="_blank"
+      rel="noopener"
+    >
+      Aurores boréales
+    </a>
+  </h3>
+  <a
+    href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast"
+    target="_blank"
+    rel="noopener"
+    class="widget-media"
+  >
+    <img
+      src={AURORA_IMAGE_URL}
+      alt="Prévision d'activité aurorale sur l'hémisphère nord (NOAA, modèle OVATION)"
+      loading="lazy"
+      width="800"
+      height="800"
+    />
+  </a>
+</div>

@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const entries = await getCollection('liens', ({ data }) => data.status === 'published');
+
+const liens = await Promise.all(
+  entries
+    .sort(
+      (a, b) =>
+        (a.data.ordre ?? 999) - (b.data.ordre ?? 999) || a.data.nom.localeCompare(b.data.nom, 'fr'),
+    )
+    .map(async (entry) => ({ data: entry.data, Content: (await render(entry)).Content })),
+);
+
+// Regroupement par catégorie, en conservant l'ordre d'apparition
+const groupes = new Map<string, typeof liens>();
+for (const lien of liens) {
+  const liste = groupes.get(lien.data.categorie) ?? [];
+  liste.push(lien);
+  groupes.set(lien.data.categorie, liste);
+}
+
+const domaine = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+---
+
+<BaseLayout
+  title="Liens utiles"
+  description="Revendeurs, ressources et sites partenaires recommandés par le Club d'Astronomie de Louviers."
+>
+  <div class="container">
+    <div class="section-head">
+      <h1>Liens utiles</h1>
+      <p class="section-lede">
+        Quelques sites que nous consultons ou recommandons. Une suggestion à ajouter ?
+        <a href="/contact/">Écrivez-nous</a>.
+      </p>
+    </div>
+
+    {liens.length === 0 && <p>Aucun lien pour le moment.</p>}
+
+    {
+      [...groupes].map(([categorie, items]) => (
+        <section class="liens-groupe">
+          <h2>{categorie}</h2>
+          <ul class="liens-list">
+            {items.map(({ data, Content }) => (
+              <li class="lien-item">
+                <a class="lien-nom" href={data.url} target="_blank" rel="noopener">
+                  {data.nom}
+                </a>
+                <span class="lien-domaine">{domaine(data.url)}</span>
+                <div class="lien-desc">
+                  <Content />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

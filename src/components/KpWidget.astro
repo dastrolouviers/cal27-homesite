@@ -1,0 +1,86 @@
+---
+// Indice Kp (activité géomagnétique) du NOAA Space Weather Prediction Center.
+// Récupéré côté navigateur : l'indice change toutes les 3 h alors que le site
+// n'est reconstruit qu'une fois par jour — un rendu au build serait périmé.
+// L'endpoint autorise le CORS (access-control-allow-origin: *), pas de clé API.
+const KP_URL = 'https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json';
+---
+
+<div class="widget-card">
+  <h3>
+    <a href="https://www.swpc.noaa.gov/products/planetary-k-index" target="_blank" rel="noopener">
+      Activité géomagnétique
+    </a>
+  </h3>
+  <div class="widget-media kp-media" data-kp-url={KP_URL}>
+    <div class="kp-inner">
+      <p class="kp-value" data-kp-value>—</p>
+      <p class="kp-label" data-kp-label>Chargement…</p>
+      <div class="kp-bars" data-kp-bars></div>
+      <p class="kp-scale">Dernières 24 h · échelle 0 à 9</p>
+      <p class="kp-note">
+        Une aurore devient visible depuis la Normandie à partir de Kp&nbsp;7 environ.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  interface KpEntry {
+    time_tag: string;
+    Kp: number;
+  }
+
+  function describe(kp: number): { texte: string; classe: string } {
+    if (kp < 3) return { texte: 'Calme', classe: 'kp-calme' };
+    if (kp < 4) return { texte: 'Faiblement perturbé', classe: 'kp-calme' };
+    if (kp < 5) return { texte: 'Agité', classe: 'kp-agite' };
+    if (kp < 6) return { texte: 'Orage mineur (G1)', classe: 'kp-orage' };
+    if (kp < 7) return { texte: 'Orage modéré (G2)', classe: 'kp-orage' };
+    if (kp < 8) return { texte: 'Orage fort (G3)', classe: 'kp-fort' };
+    return { texte: 'Orage sévère', classe: 'kp-fort' };
+  }
+
+  async function chargerKp() {
+    const media = document.querySelector<HTMLElement>('[data-kp-url]');
+    if (!media) return;
+    const valeurEl = media.querySelector<HTMLElement>('[data-kp-value]');
+    const labelEl = media.querySelector<HTMLElement>('[data-kp-label]');
+    const barsEl = media.querySelector<HTMLElement>('[data-kp-bars]');
+    if (!valeurEl || !labelEl || !barsEl) return;
+
+    try {
+      const reponse = await fetch(media.dataset.kpUrl!);
+      if (!reponse.ok) throw new Error(String(reponse.status));
+      const donnees: KpEntry[] = await reponse.json();
+      const recentes = donnees.slice(-8);
+      const derniere = recentes[recentes.length - 1];
+      const etat = describe(derniere.Kp);
+
+      valeurEl.textContent = derniere.Kp.toFixed(1).replace('.', ',');
+      valeurEl.className = 'kp-value ' + etat.classe;
+      labelEl.textContent = etat.texte;
+
+      barsEl.replaceChildren(
+        ...recentes.map((entree) => {
+          const barre = document.createElement('span');
+          barre.className = 'kp-bar ' + describe(entree.Kp).classe;
+          barre.style.height = `${Math.max(4, (entree.Kp / 9) * 100)}%`;
+          // les horodatages NOAA sont en UTC mais sans suffixe « Z »
+          const date = new Date(entree.time_tag + 'Z');
+          const heure = date.toLocaleTimeString('fr-FR', {
+            timeZone: 'Europe/Paris',
+            hour: '2-digit',
+            minute: '2-digit',
+          });
+          barre.title = `Kp ${entree.Kp} à ${heure}`;
+          return barre;
+        }),
+      );
+    } catch {
+      labelEl.textContent = 'Données indisponibles pour le moment.';
+    }
+  }
+
+  chargerKp();
+</script>

@@ -19,6 +19,13 @@ collections:
       - { label: Image de couverture, name: cover_image, widget: image, required: false }
       - { label: Auteur, name: author, widget: string, required: false }
       - { label: Date de publication, name: published_at, widget: datetime, required: false }
+      - {
+          label: Catégorie,
+          name: categorie,
+          widget: select,
+          required: false,
+          options: [Vie du club, News astro, AstroKidz, Livres, Actualité],
+        }
       - { label: Titre SEO, name: seo_title, widget: string, required: false }
       - { label: Description SEO, name: seo_description, widget: text, required: false }
       - { label: Contenu, name: body, widget: markdown }
@@ -76,6 +83,30 @@ collections:
         fields:
           - { label: Image, name: image, widget: image }
           - { label: Légende, name: legende, widget: string, required: false }
+
+  - name: liens
+    label: Liens utiles
+    folder: src/content/liens
+    create: true
+    slug: '{{nom}}'
+    fields:
+      - { label: Statut, name: status, widget: select, options: [draft, published], default: draft }
+      - { label: Nom du site, name: nom, widget: string }
+      - {
+          label: Adresse (URL),
+          name: url,
+          widget: string,
+          pattern: ['^https?://', 'Doit commencer par http:// ou https://'],
+        }
+      - {
+          label: Catégorie,
+          name: categorie,
+          widget: select,
+          options: [Revendeurs, Ressources, Institutions, Autres],
+          default: Autres,
+        }
+      - { label: Ordre d'affichage, name: ordre, widget: number, required: false, value_type: int }
+      - { label: Description, name: body, widget: text, required: false }
 
   - name: pages_statiques
     label: Pages statiques

@@ -21,6 +21,7 @@ const articles = (await getCollection('articles', ({ data }) => data.status === 
             excerpt={a.data.excerpt}
             coverImage={a.data.cover_image}
             publishedAt={a.data.published_at}
+            categorie={a.data.categorie}
           />
         ))
       }

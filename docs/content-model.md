@@ -123,6 +123,19 @@ imbriquées directement dans l'album, plus simple qu'une relation).
 | `cover_image` | image                         | optionnel              |
 | `photos`      | liste de `{ image, legende }` |                        |
 
+### `liens`
+
+Les liens affichés sur la page `/liens/`, regroupés par catégorie.
+
+| Champ            | Type                                                       | Notes                                                      |
+| ---------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| `status`         | `draft` \| `published`                                     |                                                            |
+| `nom`            | string                                                     | nom du site                                                |
+| `url`            | string                                                     | doit être une URL complète (`https://…`), validée au build |
+| `categorie`      | `Revendeurs` \| `Ressources` \| `Institutions` \| `Autres` | sert de titre de section                                   |
+| `ordre`          | number                                                     | tri au sein de la catégorie (croissant), puis alphabétique |
+| corps du fichier | Markdown                                                   | courte description, optionnelle                            |
+
 ### `pages_statiques`
 
 Pages à slug fixe, correspondant chacune à une route précise du site.

@@ -5,15 +5,16 @@ interface Props {
   excerpt?: string | null;
   coverImage?: string | null;
   publishedAt?: Date | null;
+  categorie?: string | null;
 }
 
-const { slug, title, excerpt, coverImage, publishedAt } = Astro.props;
+const { slug, title, excerpt, coverImage, publishedAt, categorie } = Astro.props;
 ---
 
 <article class="card">
   {coverImage && <img src={coverImage} alt={title} loading="lazy" width="600" height="400" />}
   <div class="card-body">
-    <span class="card-tag">Actualité</span>
+    <span class="card-tag">{categorie ?? 'Actualité'}</span>
     <h3><a href={`/blog/${slug}/`}>{title}</a></h3>
     {
       publishedAt && (

@@ -1,10 +1,11 @@
 ---
 // Widget "phase de la Lune" généré depuis
-// https://www.calendrier-lunaire.net/widget (compte du club, hauteur
-// configurée à 300px pour correspondre à .widget-media). L'image est
-// régénérée dynamiquement côté calendrier-lunaire.net à chaque chargement.
+// https://www.calendrier-lunaire.net/widget (compte du club). 500px de haut
+// est le maximum proposé par le générateur : l'image est donc affichée à sa
+// taille native, centrée dans la zone média, plutôt qu'agrandie (elle serait
+// floue). L'image est régénérée côté calendrier-lunaire.net à chaque affichage.
 const MOON_WIDGET_IMAGE_URL =
-  'https://www.calendrier-lunaire.net/module/ML05xVzRpRng1aDdPa2pKcTBYRU9qaitLUndiUE1KVmc5SzI2ck04aVB1TUVCL21MLzZDV3FTNTdhSk5OZHZsdHowMlFpbWFpYVBQYkk3bGUvL2hDQUE9PQ.png';
+  'https://www.calendrier-lunaire.net/module/MZmRaTkVVbHdRb21CKzdTbTJxdlFiUDFmb2ttVzMvMTFIREwweE9aZGM0WUwvMGN5dml4NEdIT2dOaTlGOEIwejVBN3NabERNcVNtdUhRcnY2QXJyNkE9PQ.png';
 ---
 
 <div class="widget-card">
@@ -18,8 +19,8 @@ const MOON_WIDGET_IMAGE_URL =
       src={MOON_WIDGET_IMAGE_URL}
       alt="Phase de la Lune actuelle"
       loading="lazy"
-      width="150"
-      height="300"
+      width="250"
+      height="500"
     />
   </a>
 </div>

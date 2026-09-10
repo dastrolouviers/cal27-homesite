@@ -16,6 +16,7 @@ const articles = defineCollection({
     cover_image: z.string().nullable().optional(),
     author: z.string().nullable().optional(),
     published_at: z.coerce.date().nullable().optional(),
+    categorie: z.string().nullable().optional(),
     seo_title: z.string().nullable().optional(),
     seo_description: z.string().nullable().optional(),
   }),
@@ -73,6 +74,17 @@ const materiel = defineCollection({
   }),
 });
 
+const liens = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/liens' }),
+  schema: z.object({
+    status: z.enum(['draft', 'published']).default('draft'),
+    nom: z.string(),
+    url: z.string().url(),
+    categorie: z.string().default('Autres'),
+    ordre: z.number().nullable().optional(),
+  }),
+});
+
 const galerie = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/galerie' }),
   schema: z.object({
@@ -99,4 +111,5 @@ export const collections = {
   pages_statiques: pagesStatiques,
   materiel,
   galerie,
+  liens,
 };
