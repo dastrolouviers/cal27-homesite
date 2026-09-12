@@ -8,7 +8,7 @@ Site web du club d'astronomie CAL27, association loi 1901.
 - **Contenu** : fichiers Markdown dans `src/content/` (voir [`docs/content-model.md`](docs/content-model.md)), lus nativement par les Content Collections d'Astro — **pas de base de données, pas de CMS serveur**.
 - **Agenda** : les événements viennent du calendrier Google du club, lu au build via son flux iCal public (pas de clé API, pas de double saisie : le bureau gère l'agenda dans Google Agenda).
 - **Administration du contenu** : [Sveltia CMS](https://sveltiacms.app/) (open source, MIT), une simple page statique servie sur `/admin` qui committe directement sur le dépôt GitHub. Authentification par jeton d'accès personnel GitHub (pas de serveur OAuth à héberger).
-- **Hébergement** : un VPS, fichiers statiques servis par Nginx/Apache — aucun processus qui tourne en continu côté site.
+- **Hébergement** : [GitHub Pages](https://pages.github.com/) (gratuit, HTTPS inclus), sur un domaine personnalisé — aucun serveur à maintenir.
 - **CI/CD** : GitHub Actions.
 
 Aucun service SaaS payant, aucune base de données à sauvegarder, aucun
@@ -27,7 +27,7 @@ Bénévole ──(interface /admin, Sveltia CMS)──> commit Git sur GitHub
                                  aucun appel réseau nécessaire)
                                                     │
                                                     ▼
-                                 Fichiers HTML statiques → VPS (rsync/SSH)
+                                 Fichiers HTML statiques → GitHub Pages
 ```
 
 Les bénévoles n'ont pas besoin de savoir utiliser Git en ligne de commande :
@@ -39,7 +39,7 @@ séparé à chercher.
 
 - [Node.js](https://nodejs.org/) 20 ou supérieur
 - Un compte [GitHub](https://github.com/) (gratuit) pour chaque personne qui éditera du contenu
-- Un VPS avec Nginx (ou équivalent) pour la production — aucun logiciel serveur particulier à y installer
+- Un nom de domaine (actuellement `cal27.lepenven.fr`) pointant vers GitHub Pages pour la production
 
 ## Installation en local
 
@@ -71,7 +71,7 @@ personnel** (Personal Access Token).
    - **Repository access** : "Only select repositories" → `cal27-homesite`
    - **Permissions** : Contents → **Read and write**
    - Une expiration raisonnable (ex: 1 an), à renouveler ensuite
-3. Elle se rend sur `https://www.astrolouviers.fr/admin/` (ou l'URL de
+3. Elle se rend sur `https://cal27.lepenven.fr/admin/` (ou l'URL de
    votre site), clique sur "Sign in with GitHub token" (ou équivalent) et
    colle le jeton généré.
 
@@ -104,41 +104,43 @@ ressemble à n'importe quel formulaire web.
 
 ## Déploiement en production
 
-### VPS
+### GitHub Pages
 
-1. Configurez un reverse proxy (Nginx, Caddy...) qui sert le dossier de
-   fichiers statiques du site en HTTPS.
-2. Créez sur le VPS le dossier cible du déploiement (ex:
-   `/var/www/cal27-homesite`), et assurez-vous que l'utilisateur SSH de
-   déploiement (voir secrets ci-dessous) peut y écrire.
+À faire une seule fois, dans le dépôt GitHub :
 
-Aucun autre service à installer côté serveur : pas de base de données, pas
-de CMS, pas de runtime Node en production.
+1. **Settings > Pages > Build and deployment** : _Source_ → **GitHub Actions**.
+2. Dans la zone DNS de `lepenven.fr`, créer l'enregistrement :
+   `cal27` → `CNAME` vers `dlepenven.github.io.`
+3. **Settings > Pages > Custom domain** : saisir `cal27.lepenven.fr`,
+   attendre que la vérification DNS passe au vert, puis cocher **Enforce
+   HTTPS** une fois le certificat émis (quelques minutes à quelques heures).
+4. (Recommandé) Vérifier le domaine `lepenven.fr` dans **Settings (du
+   compte) > Pages** pour empêcher qu'un tiers ne s'empare d'un sous-domaine.
 
-### Secrets et variables GitHub Actions à configurer
+Pour passer plus tard sur un autre domaine (ex: `www.astrolouviers.fr`) :
+changer le CNAME DNS, le _Custom domain_ dans les paramètres Pages et la
+variable `SITE_URL`, puis relancer le workflow _Deploy_.
 
-Dans le dépôt GitHub : **Settings > Secrets and variables > Actions**.
+⚠️ Le site doit être servi **à la racine d'un domaine** : tous les liens
+internes et chemins d'images sont absolus (`/blog/`, `/images/...`). Une
+adresse du type `dlepenven.github.io/cal27-homesite/` casserait les liens.
 
-**Secrets** (onglet _Secrets_) :
+Pas de fichier `CNAME` à committer : avec un déploiement via GitHub Actions,
+le domaine personnalisé se configure uniquement dans les paramètres.
 
-| Nom               | Description                                                                                                                       | Où le trouver                                                   |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| `SSH_HOST`        | IP ou nom de domaine du VPS                                                                                                       | votre hébergeur                                                 |
-| `SSH_USER`        | utilisateur SSH de déploiement                                                                                                    | créé sur le VPS                                                 |
-| `SSH_PRIVATE_KEY` | clé privée SSH (format PEM) correspondant à une clé publique déjà présente dans `~/.ssh/authorized_keys` de `SSH_USER` sur le VPS | générée en local avec `ssh-keygen -t ed25519 -C "deploy-cal27"` |
+### Variables GitHub Actions à configurer
 
-**Variables** (onglet _Variables_, non sensibles) :
+Dans le dépôt GitHub : **Settings > Secrets and variables > Actions**, onglet
+_Variables_ (aucun secret n'est nécessaire) :
 
-| Nom           | Description                                                       | Exemple                        |
-| ------------- | ----------------------------------------------------------------- | ------------------------------ |
-| `SITE_URL`    | URL publique du site, utilisée pour le sitemap et les balises SEO | `https://www.astrolouviers.fr` |
-| `DEPLOY_PATH` | chemin absolu sur le VPS où déployer les fichiers statiques       | `/var/www/cal27-homesite`      |
-| `SSH_PORT`    | port SSH si différent de 22 (optionnel)                           | `22`                           |
+| Nom        | Description                                                       | Exemple                     |
+| ---------- | ----------------------------------------------------------------- | --------------------------- |
+| `SITE_URL` | URL publique du site, utilisée pour le sitemap et les balises SEO | `https://cal27.lepenven.fr` |
 
 ### Workflows
 
 - **`ci.yml`** : à chaque pull request vers `master` — installe les dépendances, lint (ESLint + Prettier), vérifie les types (`astro check`) et le build.
-- **`deploy.yml`** : à chaque push sur `master` (y compris les commits de `/admin`), **plus une fois par nuit** (pour récupérer les changements du calendrier Google) — build le site et déploie via `rsync` sur le VPS par SSH. Peut aussi être déclenché manuellement depuis l'onglet **Actions > Deploy > Run workflow**.
+- **`deploy.yml`** : à chaque push sur `master` (y compris les commits de `/admin`), **plus une fois par nuit** (pour récupérer les changements du calendrier Google) — build le site et le publie sur GitHub Pages. Peut aussi être déclenché manuellement depuis l'onglet **Actions > Deploy > Run workflow**.
 
 ## Maintenance
 
@@ -162,9 +164,11 @@ Tâches récurrentes à ne pas oublier :
   choisie à leur création) — prévenez les bénévoles pour qu'ils en
   régénèrent un à temps. Révoquez immédiatement le jeton d'une personne qui
   quitte l'association.
-- **Renouvellement des secrets** : si un secret GitHub Actions ou une clé
-  SSH est suspectée compromise, régénérez-la et mettez à jour le secret
-  correspondant sans attendre.
+- **Rebuild nocturne** : GitHub désactive les workflows planifiés (`schedule`)
+  après 60 jours sans activité sur le dépôt. Si l'agenda ne se met plus à
+  jour, réactivez le workflow _Deploy_ depuis l'onglet **Actions**.
+- **Domaine** : pensez à renouveler le nom de domaine chez le registrar ; s'il
+  expire, le site devient inaccessible.
 
 ## Convention de commit
 

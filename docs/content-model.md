@@ -19,7 +19,7 @@ Bénévole ──(interface /admin)──> commit sur GitHub (branche master)
                           appel réseau nécessaire)
                                         │
                                         ▼
-                          Fichiers HTML statiques → VPS (rsync)
+                          Fichiers HTML statiques → GitHub Pages
 ```
 
 Chaque sauvegarde dans `/admin` est un commit Git normal : historique complet,
