@@ -21,7 +21,7 @@ const facts = [
   { num: '2003', label: 'Année de création du club' },
   { num: '~20', label: 'Membres actifs' },
   { num: '2 sem.', label: 'Rythme des réunions, au Manoir de Bigard' },
-  { num: 'Gratuit', label: 'Prêt de matériel aux adhérents' },
+  { num: 'Entraide', label: 'Matériel du club et des membres à découvrir' },
 ];
 
 const articles = (await getCollection('articles', ({ data }) => data.status === 'published'))
@@ -46,7 +46,7 @@ const evenements = (await getCollection('evenements'))
         <h1>Observer le ciel ensemble, depuis 2003</h1>
         <p>
           Le Club d'Astronomie de Louviers réunit une vingtaine de passionnés autour de conférences,
-          de soirées d'observation et d'un service de prêt de matériel gratuit.
+          de soirées d'observation et d'une vraie entraide entre membres.
         </p>
         <div class="cta-row">
           <a class="btn" href={YAPLA_URL} target="_blank" rel="noopener">Devenir membre</a>
@@ -91,9 +91,9 @@ const evenements = (await getCollection('evenements'))
               </p>
               <p>
                 Quand le ciel le permet, la séance se transforme en observation. On s'éloigne autant
-                que possible de la pollution lumineuse et on sort les télescopes — dont ceux du
-                club, prêtés gratuitement aux adhérents pour qu'ils trouvent l'instrument qui leur
-                correspond.
+                que possible de la pollution lumineuse et on sort les télescopes : ceux du club,
+                mais aussi ceux des membres. L'occasion de découvrir plusieurs types d'instruments
+                et d'échanger avec ceux qui les utilisent.
               </p>
               <p>
                 Une question, une envie de nous rejoindre ? Écrivez-nous à{' '}
@@ -121,7 +121,10 @@ const evenements = (await getCollection('evenements'))
       <div class="adhesion-teaser">
         <div>
           <h3>Adhésion</h3>
-          <p>Rejoignez le club en quelques minutes et profitez du matériel prêté gratuitement.</p>
+          <p>
+            Rejoignez le club en quelques minutes et profitez de l'expérience et du matériel des
+            membres.
+          </p>
         </div>
         <a href={YAPLA_URL} target="_blank" rel="noopener" class="btn">Devenir membre</a>
       </div>

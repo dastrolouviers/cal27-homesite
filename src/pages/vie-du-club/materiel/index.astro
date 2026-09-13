@@ -13,20 +13,22 @@ const materiel = await Promise.all(
 
 <BaseLayout
   title="Matériel du club"
-  description="Le matériel d'observation que le club prête gratuitement à ses adhérents."
+  description="Les instruments d'observation du club et l'entraide entre membres pour découvrir le matériel."
 >
   <div class="container">
     <h1>Matériel du club</h1>
     <p>
-      Le Club d'Astronomie de Louviers possède et met gratuitement à disposition de ses adhérents
-      des instruments variés pour aborder le ciel.
+      Le Club d'Astronomie de Louviers dispose de ses propres instruments, présentés ci-dessous.
+      Beaucoup de membres possèdent aussi leur matériel et l'apportent lors des soirées
+      d'observation : c'est l'occasion de découvrir plusieurs types d'instruments et d'en parler
+      avec ceux qui les utilisent.
     </p>
     <p>
       Chaque nouvel adhérent, accompagné des membres du club, peut être conseillé et s'entraîner à
       la manipulation d'un télescope, afin de se rendre compte de l'appareil qui lui convient le
       mieux selon le type d'objet qu'il souhaite observer. Renseignez-vous en réunion ou via la page <a
         href="/contact/">contact</a
-      > pour emprunter du matériel.
+      >.
     </p>
     {materiel.length === 0 && <p>Aucun matériel référencé pour le moment.</p>}
     <div class="card-grid">

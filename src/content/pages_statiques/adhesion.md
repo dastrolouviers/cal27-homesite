@@ -6,8 +6,8 @@ seo_description:
 ---
 
 La cotisation annuelle est de 25€ (15€ pour les étudiants). Elle donne accès
-aux réunions bimensuelles, aux soirées d'observation et au prêt gratuit de
-matériel.
+aux réunions bimensuelles, aux soirées d'observation et au matériel du club,
+et permet de profiter de l'entraide et de l'expérience des autres membres.
 
 L'adhésion et le paiement de la cotisation se font en ligne, sur notre
 espace membres :
