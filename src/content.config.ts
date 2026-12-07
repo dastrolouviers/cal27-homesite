@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { icalLoader } from './lib/ical-loader';
 import { CLUB_CALENDAR_ICS_URL } from './lib/calendar';
@@ -79,7 +80,7 @@ const liens = defineCollection({
   schema: z.object({
     status: z.enum(['draft', 'published']).default('draft'),
     nom: z.string(),
-    url: z.string().url(),
+    url: z.url(),
     categorie: z.string().default('Autres'),
     ordre: z.number().nullable().optional(),
   }),

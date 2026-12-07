@@ -37,14 +37,14 @@ séparé à chercher.
 
 ## Prérequis
 
-- [Node.js](https://nodejs.org/) 20 ou supérieur
+- [Node.js](https://nodejs.org/) 22.23 ou supérieur (24 LTS recommandé)
 - Un compte [GitHub](https://github.com/) (gratuit) pour chaque personne qui éditera du contenu
 - Un nom de domaine (actuellement `cal27.lepenven.fr`) pointant vers GitHub Pages pour la production
 
 ## Installation en local
 
 ```bash
-git clone https://github.com/dlepenven/cal27-homesite.git
+git clone https://github.com/dastrolouviers/cal27-homesite.git
 cd cal27-homesite
 npm install
 cp .env.example .env
@@ -64,7 +64,7 @@ bénévole se connecte avec son propre compte GitHub, via un **jeton d'accès
 personnel** (Personal Access Token).
 
 1. Invitez la personne comme collaborateur du dépôt GitHub (**Settings >
-   Collaborators and teams** sur le dépôt `dlepenven/cal27-homesite`) —
+   Collaborators and teams** sur le dépôt `dastrolouviers/cal27-homesite`) —
    sans ça, elle ne pourra pas y écrire même avec un jeton valide.
 2. La personne se rend sur [github.com/settings/tokens](https://github.com/settings/tokens?type=beta)
    et crée un **Fine-grained personal access token** :
@@ -110,7 +110,7 @@ ressemble à n'importe quel formulaire web.
 
 1. **Settings > Pages > Build and deployment** : _Source_ → **GitHub Actions**.
 2. Dans la zone DNS de `lepenven.fr`, créer l'enregistrement :
-   `cal27` → `CNAME` vers `dlepenven.github.io.`
+   `cal27` → `CNAME` vers `dastrolouviers.github.io.`
 3. **Settings > Pages > Custom domain** : saisir `cal27.lepenven.fr`,
    attendre que la vérification DNS passe au vert, puis cocher **Enforce
    HTTPS** une fois le certificat émis (quelques minutes à quelques heures).
@@ -123,7 +123,7 @@ variable `SITE_URL`, puis relancer le workflow _Deploy_.
 
 ⚠️ Le site doit être servi **à la racine d'un domaine** : tous les liens
 internes et chemins d'images sont absolus (`/blog/`, `/images/...`). Une
-adresse du type `dlepenven.github.io/cal27-homesite/` casserait les liens.
+adresse du type `dastrolouviers.github.io/cal27-homesite/` casserait les liens.
 
 Pas de fichier `CNAME` à committer : avec un déploiement via GitHub Actions,
 le domaine personnalisé se configure uniquement dans les paramètres.

@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: dlepenven/cal27-homesite
+  repo: dastrolouviers/cal27-homesite
   branch: master
 
 media_folder: 'public/images/uploads'
