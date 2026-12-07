@@ -39,7 +39,7 @@ séparé à chercher.
 
 - [Node.js](https://nodejs.org/) 22.23 ou supérieur (24 LTS recommandé)
 - Un compte [GitHub](https://github.com/) (gratuit) pour chaque personne qui éditera du contenu
-- Un nom de domaine (actuellement `cal27.lepenven.fr`) pointant vers GitHub Pages pour la production
+- Un nom de domaine (`www.astrolouviers.fr`) pointant vers GitHub Pages pour la production
 
 ## Installation en local
 
@@ -71,7 +71,7 @@ personnel** (Personal Access Token).
    - **Repository access** : "Only select repositories" → `cal27-homesite`
    - **Permissions** : Contents → **Read and write**
    - Une expiration raisonnable (ex: 1 an), à renouveler ensuite
-3. Elle se rend sur `https://cal27.lepenven.fr/admin/` (ou l'URL de
+3. Elle se rend sur `https://www.astrolouviers.fr/admin/` (ou l'URL de
    votre site), clique sur "Sign in with GitHub token" (ou équivalent) et
    colle le jeton généré.
 
@@ -108,18 +108,36 @@ ressemble à n'importe quel formulaire web.
 
 À faire une seule fois, dans le dépôt GitHub :
 
+Adresse canonique : `https://www.astrolouviers.fr` (GitHub redirige
+automatiquement `astrolouviers.fr` vers `www.astrolouviers.fr`).
+
 1. **Settings > Pages > Build and deployment** : _Source_ → **GitHub Actions**.
-2. Dans la zone DNS de `lepenven.fr`, créer l'enregistrement :
-   `cal27` → `CNAME` vers `dastrolouviers.github.io.`
-3. **Settings > Pages > Custom domain** : saisir `cal27.lepenven.fr`,
+2. Dans la zone DNS de `astrolouviers.fr` (supprimer d'abord les anciens
+   enregistrements `A`/`AAAA`/`CNAME` de l'apex et de `www`) :
+
+   | Nom   | Type    | Valeur                      |
+   | ----- | ------- | --------------------------- |
+   | `@`   | `A`     | `185.199.108.153`           |
+   | `@`   | `A`     | `185.199.109.153`           |
+   | `@`   | `A`     | `185.199.110.153`           |
+   | `@`   | `A`     | `185.199.111.153`           |
+   | `@`   | `AAAA`  | `2606:50c0:8000::153`       |
+   | `@`   | `AAAA`  | `2606:50c0:8001::153`       |
+   | `@`   | `AAAA`  | `2606:50c0:8002::153`       |
+   | `@`   | `AAAA`  | `2606:50c0:8003::153`       |
+   | `www` | `CNAME` | `dastrolouviers.github.io.` |
+
+   Les enregistrements `MX` (mails) ne sont pas concernés.
+
+3. **Settings > Pages > Custom domain** : saisir `www.astrolouviers.fr`,
    attendre que la vérification DNS passe au vert, puis cocher **Enforce
    HTTPS** une fois le certificat émis (quelques minutes à quelques heures).
-4. (Recommandé) Vérifier le domaine `lepenven.fr` dans **Settings (du
-   compte) > Pages** pour empêcher qu'un tiers ne s'empare d'un sous-domaine.
+4. (Recommandé) Vérifier le domaine `astrolouviers.fr` dans les paramètres
+   **Pages** du compte/de l'organisation `dastrolouviers` (enregistrement
+   `TXT` fourni par GitHub) pour empêcher qu'un tiers ne s'en empare.
 
-Pour passer plus tard sur un autre domaine (ex: `www.astrolouviers.fr`) :
-changer le CNAME DNS, le _Custom domain_ dans les paramètres Pages et la
-variable `SITE_URL`, puis relancer le workflow _Deploy_.
+Pour changer de domaine : modifier le DNS, le _Custom domain_ dans les
+paramètres Pages et la variable `SITE_URL`, puis relancer le workflow _Deploy_.
 
 ⚠️ Le site doit être servi **à la racine d'un domaine** : tous les liens
 internes et chemins d'images sont absolus (`/blog/`, `/images/...`). Une
@@ -133,9 +151,9 @@ le domaine personnalisé se configure uniquement dans les paramètres.
 Dans le dépôt GitHub : **Settings > Secrets and variables > Actions**, onglet
 _Variables_ (aucun secret n'est nécessaire) :
 
-| Nom        | Description                                                       | Exemple                     |
-| ---------- | ----------------------------------------------------------------- | --------------------------- |
-| `SITE_URL` | URL publique du site, utilisée pour le sitemap et les balises SEO | `https://cal27.lepenven.fr` |
+| Nom        | Description                                                       | Exemple                        |
+| ---------- | ----------------------------------------------------------------- | ------------------------------ |
+| `SITE_URL` | URL publique du site, utilisée pour le sitemap et les balises SEO | `https://www.astrolouviers.fr` |
 
 ### Workflows
 
