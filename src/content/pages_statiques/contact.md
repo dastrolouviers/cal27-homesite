@@ -5,4 +5,4 @@ seo_title:
 seo_description:
 ---
 
-Écrivez-nous à [contact@astrolouviers.fr](mailto:contact@astrolouviers.fr).
+Écrivez-nous à [astro27400@gmail.com](mailto:astro27400@gmail.com).

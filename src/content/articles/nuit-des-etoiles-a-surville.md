@@ -18,4 +18,4 @@ seo_description:
 
 entrée gratuite, pas de réservation
 
-Contact : par téléphone au 07-87-32-54-69 ou par mail à contact@astrolouviers.fr
+Contact : par téléphone au 07-87-32-54-69 ou par mail à astro27400@gmail.com

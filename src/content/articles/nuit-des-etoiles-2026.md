@@ -33,7 +33,7 @@ En cas de météo capricieuse, la soirée se poursuivra autour d'une conférence
 ## Contact
 
 Par téléphone au 07 87 32 54 69 ou par mail à
-[contact@astrolouviers.fr](mailto:contact@astrolouviers.fr).
+[astro27400@gmail.com](mailto:astro27400@gmail.com).
 
 Cette manifestation s'inscrit dans les
 [Nuits des Étoiles](https://www.afastronomie.fr/manifestations/nuit-des-etoiles-217)
