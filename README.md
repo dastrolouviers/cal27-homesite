@@ -1,6 +1,19 @@
 # CAL27 — Site web de l'association
 
-Site web du club d'astronomie CAL27, association loi 1901.
+Site web du Club d'Astronomie de Louviers (CAL27), association loi 1901 —
+<https://www.astrolouviers.fr>.
+
+## Documentation
+
+| Document                                         | Pour qui              | Contenu                                                                 |
+| ------------------------------------------------ | --------------------- | ----------------------------------------------------------------------- |
+| [Guide de rédaction](docs/guide-redaction.md)    | Bénévoles rédacteurs  | Publier un article, gérer les événements, images, mise en forme, FAQ    |
+| [Connexion à `/admin`](docs/admin-connexion.md)  | Bénévoles, mainteneur | Jetons GitHub, bouton « Sign in with GitHub » (Cloudflare)              |
+| [Description fonctionnelle](docs/fonctionnel.md) | Bureau, mainteneur    | Objectifs, rôles, plan du site, règles d'affichage, sources des données |
+| [Modèle de contenu](docs/content-model.md)       | Mainteneur            | Collections, champs, slugs, images, permissions                         |
+| [Architecture technique](docs/architecture.md)   | Développeur           | Stack, arborescence, loader iCal, routage, composants, CI/CD, dette     |
+| [Exploitation](docs/exploitation.md)             | Mainteneur            | Déploiement, retour arrière, incidents, tâches périodiques, comptes     |
+| [Contribuer](CONTRIBUTING.md)                    | Développeur           | Convention de commit, workflow PR                                       |
 
 ## Stack
 
@@ -81,8 +94,9 @@ dépôt et faites-lui supprimer son jeton.
 
 1. Se rendre sur `/admin` du site.
 2. Se connecter (jeton GitHub ou bouton GitHub, voir ci-dessus).
-3. Choisir une collection (Articles, Le bureau, Matériel, Galerie, Pages
-   statiques), créer ou modifier un item.
+3. Choisir une collection (Articles, Le bureau, Matériel, Galerie, Liens
+   utiles, Pages statiques), créer ou modifier un item. Pas à pas détaillé :
+   [`docs/guide-redaction.md`](docs/guide-redaction.md).
 4. Laisser le champ **Statut** sur "Brouillon" tant que le contenu n'est
    pas prêt, le passer sur "Publié" quand il doit apparaître sur le site.
 5. Enregistrer. Sveltia CMS crée un commit sur le dépôt, ce qui déclenche
@@ -157,31 +171,23 @@ _Variables_ (aucun secret n'est nécessaire) :
 
 ## Maintenance
 
-Tâches récurrentes à ne pas oublier :
+Points d'attention principaux (détail, incidents et calendrier des tâches
+dans [`docs/exploitation.md`](docs/exploitation.md)) :
 
 - **Sauvegarde** : le contenu vit dans Git — l'historique du dépôt GitHub
-  **est** la sauvegarde. Pensez tout de même à ne pas dépendre d'un seul
-  clone : gardez le dépôt sur GitHub (déjà le cas) et éventuellement un
-  clone local à jour.
+  **est** la sauvegarde. Gardez en plus un clone local à jour.
 - **Taille du dépôt** : les images uploadées via `/admin` sont committées
-  dans `public/images/uploads/`. Compressez les photos avant upload
-  (l'admin ne redimensionne pas automatiquement) pour éviter que le dépôt
-  ne grossisse trop avec le temps.
-- **Dépendances npm** : `npm outdated` de temps en temps, et laissez la CI
-  valider toute mise à jour avant de merger.
-- **Calendrier public** : le flux iCal ne fonctionne que si le calendrier
-  Google reste public (Google Agenda > Paramètres du calendrier >
-  Autorisations d'accès). S'il repasse en privé, le build échouera avec un
-  message explicite.
-- **Jetons GitHub** : les jetons d'accès personnels expirent (voir la durée
-  choisie à leur création) — prévenez les bénévoles pour qu'ils en
-  régénèrent un à temps. Révoquez immédiatement le jeton d'une personne qui
-  quitte l'association.
-- **Rebuild nocturne** : GitHub désactive les workflows planifiés (`schedule`)
-  après 60 jours sans activité sur le dépôt. Si l'agenda ne se met plus à
-  jour, réactivez le workflow _Deploy_ depuis l'onglet **Actions**.
-- **Domaine** : pensez à renouveler le nom de domaine chez le registrar ; s'il
-  expire, le site devient inaccessible.
+  dans `public/images/uploads/`. Compressez les photos avant upload.
+- **Dépendances npm** : `npm outdated` de temps en temps, mises à jour par PR
+  pour que la CI les valide.
+- **Calendrier public** : si le calendrier Google repasse en privé, le build
+  échoue avec un message explicite.
+- **Jetons GitHub** : ils expirent ; révoquez celui d'une personne qui quitte
+  l'association.
+- **Rebuild nocturne** : GitHub désactive les workflows planifiés après 60
+  jours sans activité ; réactivez _Deploy_ dans l'onglet **Actions** si
+  l'agenda ne se met plus à jour.
+- **Domaine** : à renouveler chaque année chez OVH.
 
 ## Convention de commit
 

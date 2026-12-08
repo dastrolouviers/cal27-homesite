@@ -9,7 +9,7 @@ accessible sur `/admin`, qui committe directement sur GitHub.
 
 ## Comment ça marche
 
-```
+```text
 Bénévole ──(interface /admin)──> commit sur GitHub (branche master)
                                         │
                           déclenche automatiquement
@@ -35,18 +35,41 @@ chargement — voir `src/content.config.ts`).
 
 ### `articles` (blog)
 
-| Champ                           | Type                   | Notes                                   |
-| ------------------------------- | ---------------------- | --------------------------------------- |
-| `status`                        | `draft` \| `published` |                                         |
-| `title`                         | string                 |                                         |
-| `excerpt`                       | text                   | optionnel, résumé affiché en liste      |
-| `cover_image`                   | image                  | optionnel                               |
-| `author`                        | string                 | optionnel, simple nom (pas de relation) |
-| `published_at`                  | datetime               | optionnel                               |
-| `seo_title` / `seo_description` | string / text          | optionnels                              |
-| corps du fichier                | Markdown               | contenu de l'article                    |
+| Champ                           | Type                   | Notes                                                                                                       |
+| ------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `status`                        | `draft` \| `published` |                                                                                                             |
+| `title`                         | string                 |                                                                                                             |
+| `excerpt`                       | text                   | optionnel, résumé affiché en liste                                                                          |
+| `cover_image`                   | image                  | optionnel                                                                                                   |
+| `author`                        | string                 | optionnel, simple nom (pas de relation)                                                                     |
+| `published_at`                  | datetime               | optionnel, sert au tri (récent d'abord)                                                                     |
+| `categorie`                     | select                 | optionnel : `Vie du club`, `News astro`, `AstroKidz`, `Livres`, `Actualité` (affiché « Actualité » si vide) |
+| `seo_title` / `seo_description` | string / text          | optionnels                                                                                                  |
+| corps du fichier                | Markdown               | contenu de l'article                                                                                        |
 
 URL : `/blog/[nom-du-fichier]/` — le nom du fichier (sans `.md`) sert de slug.
+Il est dérivé du titre à la création dans `/admin` et ne change plus ensuite.
+
+Exemple (`src/content/articles/nuit-des-etoiles-2026.md`) :
+
+```markdown
+---
+status: published
+title: 'Nuit des étoiles 2026 à Surville'
+excerpt: 'Les 8 et 9 août 2026, le club vous accueille à Surville…'
+cover_image:
+author:
+published_at: 2026-06-01
+categorie: 'News astro'
+seo_title:
+seo_description:
+---
+
+À l'occasion des **Nuits des Étoiles 2026**, …
+```
+
+Les champs vides (`cover_image:`) valent `null` : c'est ce qu'écrit Sveltia
+CMS, et le schéma l'accepte.
 
 ### `evenements` (calendrier) — source : Google Agenda
 
@@ -72,7 +95,7 @@ part ailleurs.
 URL : `/vie-du-club/calendrier/[date-titre]/` (ex.
 `/vie-du-club/calendrier/2026-05-22-formation-goto/`).
 
-Deux limites à connaître :
+Limites à connaître :
 
 - **Événements récurrents** : le parseur ne développe pas les `RRULE`. Si le
   bureau crée un événement récurrent, seule la première occurrence
@@ -82,9 +105,14 @@ Deux limites à connaître :
   n'apparaît qu'au build suivant. Un rebuild automatique tourne chaque nuit
   (voir `.github/workflows/deploy.yml`) ; pour une mise à jour immédiate,
   lancez le workflow _Deploy_ à la main depuis l'onglet Actions.
-- **Annulations** : utilisez la fonction « annuler » de Google Agenda plutôt
-  que d'écrire « annulé » dans le titre — sinon le site continue d'afficher
-  l'événement comme confirmé.
+- **Annulations** : le badge « Annulé » n'apparaît que si Google publie
+  `STATUS:CANCELLED`, ce qui n'est pas le cas d'un événement simple créé
+  normalement. Pour annuler, supprimez l'événement (il disparaît du site) ou
+  préfixez son titre par « ANNULÉ — » si le public doit en être informé (le
+  badge reste alors « Confirmé »).
+- **Identifiant** : l'URL dépend de la date et du titre. Deux événements de
+  même titre le même jour entrent en collision (un seul est conservé), et
+  modifier le titre change l'URL.
 
 ### `membres_bureau`
 
@@ -141,8 +169,19 @@ Les liens affichés sur la page `/liens/`, regroupés par catégorie.
 Pages à slug fixe, correspondant chacune à une route précise du site.
 **Création désactivée** dans `/admin` (`create: false`) : ce sont des
 emplacements fixes, pas une collection libre. Slugs utilisés par le site :
-`qui-sommes-nous`, `statuts`, `adhesion`, `contact`, `astrokidz`,
-`politique-de-confidentialite`.
+
+| Slug                           | Route                               | Remarque                                   |
+| ------------------------------ | ----------------------------------- | ------------------------------------------ |
+| `qui-sommes-nous`              | `/` (section « Qui sommes-nous ? ») | texte de secours codé en dur si non publié |
+| `statuts`                      | `/vie-du-club/statuts/`             |                                            |
+| `adhesion`                     | `/vie-du-club/adhesion/`            | tarif + lien Yapla                         |
+| `contact`                      | `/contact/`                         |                                            |
+| `astrokidz`                    | `/astrokidz/`                       | thème visuel « kidz »                      |
+| `mentions-legales`             | `/mentions-legales/`                |                                            |
+| `politique-de-confidentialite` | `/politique-de-confidentialite/`    | liste des services tiers à tenir à jour    |
+
+Si une entrée est absente ou en brouillon, la page affiche un contenu de
+secours minimal (jamais d'erreur 404).
 
 | Champ                           | Type                   | Notes              |
 | ------------------------------- | ---------------------- | ------------------ |
