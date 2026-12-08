@@ -11,7 +11,7 @@ Le site www.astrolouviers.fr est édité par le **Club d'Astronomie de Louviers
 (CAL27)**, association loi 1901.
 
 - Adresse : CAL, Mairie de Louviers, BP 621, 27406 Louviers Cedex
-- Courriel : [contact@astrolouviers.fr](mailto:contact@astrolouviers.fr)
+- Courriel : [astro27400@gmail.com](mailto:astro27400@gmail.com)
 
 **Directeur ou directrice de la publication** : le président ou la présidente
 en exercice de l'association.

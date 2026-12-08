@@ -15,7 +15,7 @@ protection des données (RGPD) et à la loi « Informatique et libertés ».
 
 Club d'Astronomie de Louviers (CAL27), association loi 1901
 CAL, Mairie de Louviers, BP 621, 27406 Louviers Cedex
-Courriel : [contact@astrolouviers.fr](mailto:contact@astrolouviers.fr)
+Courriel : [astro27400@gmail.com](mailto:astro27400@gmail.com)
 
 ## 2. Ce que le site ne fait pas
 
@@ -86,7 +86,7 @@ de confidentialité qui s'applique.
 Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation
 et d'opposition au traitement de vos données, ainsi que d'un droit à la
 portabilité. Pour les exercer, écrivez à
-[contact@astrolouviers.fr](mailto:contact@astrolouviers.fr) ou à l'adresse
+[astro27400@gmail.com](mailto:astro27400@gmail.com) ou à l'adresse
 postale indiquée ci-dessus.
 
 Si vous estimez, après nous avoir contactés, que vos droits ne sont pas
