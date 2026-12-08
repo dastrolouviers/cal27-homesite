@@ -245,6 +245,28 @@ d'avoir accepté l'invitation de collaborateur, rien à installer de son côté.
 | Connecté mais impossible d'enregistrer             | La personne n'est pas collaboratrice du dépôt, ou n'a pas accepté l'invitation                        |
 | L'app ne voit pas le dépôt                         | L'app n'est pas installée sur `cal27-homesite` (GitHub App > **Install App** > configurer les dépôts) |
 
+### Installation en place (décembre 2026)
+
+| Élément           | Valeur                                                                          |
+| ----------------- | ------------------------------------------------------------------------------- |
+| Worker Cloudflare | `sveltia-cms-auth` (compte Cloudflare `d-lepenven`)                             |
+| URL du Worker     | `https://sveltia-cms-auth.d-lepenven-e0c.workers.dev`                           |
+| GitHub App        | `CAL27 Sveltia Auth`, sur le compte `dastrolouviers`                            |
+| Variables         | `ALLOWED_DOMAINS` (texte), `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (secrets) |
+
+Le Worker a été déployé en ligne de commande avec
+[Wrangler](https://developers.cloudflare.com/workers/wrangler/) (`npx wrangler
+login`, puis `npx wrangler deploy` dans un dossier contenant le `src/index.js`
+officiel et un `wrangler.toml` avec `name = "sveltia-cms-auth"` et
+`ALLOWED_DOMAINS` en `[vars]`). Pour mettre à jour le code plus tard, le plus
+simple est de recoller le nouveau `src/index.js` officiel via **Edit code**
+dans le tableau de bord Cloudflare ; les secrets sont conservés.
+
+⚠️ Si vous saisissez une valeur avec `wrangler secret put` depuis Windows
+PowerShell 5.1 par un tube (`'valeur' | npx wrangler …`), PowerShell ajoute un
+caractère invisible (BOM) en tête de la valeur, ce qui casse la connexion.
+Saisissez la valeur de manière interactive, ou dans le tableau de bord.
+
 ### Pour aller plus loin
 
 Sveltia propose aussi [Sveltia CMS Additions](https://sveltiacms.app/en/docs/additions),

@@ -2,9 +2,9 @@ backend:
   name: github
   repo: dastrolouviers/cal27-homesite
   branch: master
-  # Bouton « Sign in with GitHub » : décommenter avec l'URL du Worker Cloudflare
-  # sveltia-cms-auth une fois déployé (voir docs/admin-connexion.md).
-  # base_url: https://sveltia-cms-auth.<sous-domaine>.workers.dev
+  # Bouton « Sign in with GitHub » : Worker Cloudflare sveltia-cms-auth + GitHub
+  # App « CAL27 Sveltia Auth » (voir docs/admin-connexion.md).
+  base_url: https://sveltia-cms-auth.d-lepenven-e0c.workers.dev
 
 media_folder: 'public/images/uploads'
 public_folder: '/images/uploads'
