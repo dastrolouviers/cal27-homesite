@@ -4,7 +4,8 @@ import tsPlugin from '@typescript-eslint/eslint-plugin';
 
 export default [
   {
-    ignores: ['dist/**', '.astro/**', 'node_modules/**'],
+    // cloudflare/ : code du Worker d'authentification (projet tiers, hors site)
+    ignores: ['dist/**', '.astro/**', 'node_modules/**', 'cloudflare/**'],
   },
   ...eslintPluginAstro.configs.recommended,
   {

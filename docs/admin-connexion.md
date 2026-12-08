@@ -263,13 +263,19 @@ d'avoir accepté l'invitation de collaborateur, rien à installer de son côté.
 | GitHub App        | `CAL27 Sveltia Auth`, sur le compte `dastrolouviers`                            |
 | Variables         | `ALLOWED_DOMAINS` (texte), `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (secrets) |
 
-Le Worker a été déployé en ligne de commande avec
-[Wrangler](https://developers.cloudflare.com/workers/wrangler/) (`npx wrangler
-login`, puis `npx wrangler deploy` dans un dossier contenant le `src/index.js`
-officiel et un `wrangler.toml` avec `name = "sveltia-cms-auth"` et
-`ALLOWED_DOMAINS` en `[vars]`). Pour mettre à jour le code plus tard, le plus
-simple est de recoller le nouveau `src/index.js` officiel via **Edit code**
-dans le tableau de bord Cloudflare ; les secrets sont conservés.
+Le code déployé est versionné dans
+[`cloudflare/sveltia-cms-auth/`](../cloudflare/sveltia-cms-auth/) et déployé en
+ligne de commande avec
+[Wrangler](https://developers.cloudflare.com/workers/wrangler/). Il s'agit du
+code officiel **avec une modification locale** : seuls les comptes ayant le
+droit d'écriture sur `dastrolouviers/cal27-homesite` (variable
+`REQUIRED_REPO`) peuvent se connecter ; les autres voient un message de refus.
+Les autres comptes GitHub ne peuvent donc pas ouvrir l'interface, même en
+lecture.
+
+⚠️ Ne **pas** recoller le code officiel tel quel via **Edit code** dans
+Cloudflare : la vérification serait perdue. Procédure de mise à jour et de
+redéploiement : [`cloudflare/sveltia-cms-auth/README.md`](../cloudflare/sveltia-cms-auth/README.md).
 
 ⚠️ Si vous saisissez une valeur avec `wrangler secret put` depuis Windows
 PowerShell 5.1 par un tube (`'valeur' | npx wrangler …`), PowerShell ajoute un
