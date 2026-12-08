@@ -165,7 +165,14 @@ Le DNS du domaine reste chez OVH : le Worker a sa propre adresse en
    - **Repository permissions** : _Contents_ → **Read and write**,
      _Pull requests_ → **Read and write**, _Metadata_ → **Read-only**
      (automatique), _Workflows_ → **No access** ;
-   - **Where can this GitHub App be installed?** : **Only on this account**.
+   - **Where can this GitHub App be installed?** : **Any account**.
+     ⚠️ Avec « Only on this account », l'app est privée : seul le compte
+     `dastrolouviers` peut s'y connecter, et tout autre compte (même
+     collaborateur) obtient une page **404** au moment d'autoriser l'app.
+     Rendre l'app publique ne donne accès à rien : l'écriture reste réservée
+     aux collaborateurs du dépôt, et le Worker n'accepte que
+     `www.astrolouviers.fr`. Si l'app a été créée privée : **Advanced** >
+     **Make public**.
 3. Cliquer sur **Create GitHub App**.
 4. Sur la page de l'app, copier le **Client ID** (dans un fichier texte
    temporaire).
@@ -237,13 +244,15 @@ d'avoir accepté l'invitation de collaborateur, rien à installer de son côté.
 
 ### Dépannage
 
-| Symptôme                                           | Cause probable / solution                                                                             |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Fenêtre « Not Found » au clic sur le bouton GitHub | `base_url` absent de `config.yml`, ou site pas encore redéployé                                       |
-| Erreur de domaine non autorisé                     | `ALLOWED_DOMAINS` ne contient pas `www.astrolouviers.fr` (sans `https://`, sans `/`)                  |
-| Erreur de redirection côté GitHub                  | La _Callback URL_ de la GitHub App n'est pas exactement `URL_WORKER/callback`                         |
-| Connecté mais impossible d'enregistrer             | La personne n'est pas collaboratrice du dépôt, ou n'a pas accepté l'invitation                        |
-| L'app ne voit pas le dépôt                         | L'app n'est pas installée sur `cal27-homesite` (GitHub App > **Install App** > configurer les dépôts) |
+| Symptôme                                                                | Cause probable / solution                                                                                              |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Fenêtre « Not Found » au clic sur le bouton GitHub                      | `base_url` absent de `config.yml`, ou site pas encore redéployé                                                        |
+| Erreur de domaine non autorisé                                          | `ALLOWED_DOMAINS` ne contient pas `www.astrolouviers.fr` (sans `https://`, sans `/`)                                   |
+| Erreur de redirection côté GitHub                                       | La _Callback URL_ de la GitHub App n'est pas exactement `URL_WORKER/callback`                                          |
+| Connecté mais impossible d'enregistrer                                  | La personne n'est pas collaboratrice du dépôt, ou n'a pas accepté l'invitation                                         |
+| Page 404 GitHub en autorisant l'app (autre compte que `dastrolouviers`) | L'app est privée : GitHub App > **Advanced** > **Make public**                                                         |
+| `incorrect_client_credentials`                                          | `GITHUB_CLIENT_SECRET` du Worker incorrect : générer un nouveau secret dans la GitHub App et le recoller (sans espace) |
+| L'app ne voit pas le dépôt                                              | L'app n'est pas installée sur `cal27-homesite` (GitHub App > **Install App** > configurer les dépôts)                  |
 
 ### Installation en place (décembre 2026)
 
