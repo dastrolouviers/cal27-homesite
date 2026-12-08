@@ -7,7 +7,7 @@ Site web du club d'astronomie CAL27, association loi 1901.
 - **Frontend** : [Astro](https://astro.build/) (TypeScript), site statique généré au build.
 - **Contenu** : fichiers Markdown dans `src/content/` (voir [`docs/content-model.md`](docs/content-model.md)), lus nativement par les Content Collections d'Astro — **pas de base de données, pas de CMS serveur**.
 - **Agenda** : les événements viennent du calendrier Google du club, lu au build via son flux iCal public (pas de clé API, pas de double saisie : le bureau gère l'agenda dans Google Agenda).
-- **Administration du contenu** : [Sveltia CMS](https://sveltiacms.app/) (open source, MIT), une simple page statique servie sur `/admin` qui committe directement sur le dépôt GitHub. Authentification par jeton d'accès personnel GitHub (pas de serveur OAuth à héberger).
+- **Administration du contenu** : [Sveltia CMS](https://sveltiacms.app/) (open source, MIT), une simple page statique servie sur `/admin` qui committe directement sur le dépôt GitHub. Authentification par jeton d'accès personnel GitHub, ou par bouton GitHub via un Worker Cloudflare gratuit (voir [`docs/admin-connexion.md`](docs/admin-connexion.md)).
 - **Hébergement** : [GitHub Pages](https://pages.github.com/) (gratuit, HTTPS inclus), sur un domaine personnalisé — aucun serveur à maintenir.
 - **CI/CD** : GitHub Actions.
 
@@ -60,32 +60,27 @@ ci-dessous) et écrira directement dans votre copie locale du dépôt.
 ## Configurer l'accès à l'administration (`/admin`)
 
 Pas de compte à créer, pas de mot de passe à gérer côté site : chaque
-bénévole se connecte avec son propre compte GitHub, via un **jeton d'accès
-personnel** (Personal Access Token).
+bénévole se connecte avec son propre compte GitHub, après avoir été invité
+comme collaborateur du dépôt (**Settings > Collaborators**).
 
-1. Invitez la personne comme collaborateur du dépôt GitHub (**Settings >
-   Collaborators and teams** sur le dépôt `dastrolouviers/cal27-homesite`) —
-   sans ça, elle ne pourra pas y écrire même avec un jeton valide.
-2. La personne se rend sur [github.com/settings/tokens](https://github.com/settings/tokens?type=beta)
-   et crée un **Fine-grained personal access token** :
-   - **Repository access** : "Only select repositories" → `cal27-homesite`
-   - **Permissions** : Contents → **Read and write**
-   - Une expiration raisonnable (ex: 1 an), à renouveler ensuite
-3. Elle se rend sur `https://www.astrolouviers.fr/admin/` (ou l'URL de
-   votre site), clique sur "Sign in with GitHub token" (ou équivalent) et
-   colle le jeton généré.
+Deux méthodes de connexion, détaillées pas à pas dans
+[`docs/admin-connexion.md`](docs/admin-connexion.md) :
 
-⚠️ Ce jeton donne un accès en écriture **à tout le dépôt** (code compris),
-pas seulement au contenu — voir [`docs/content-model.md`](docs/content-model.md)
-pour les limites de ce modèle et les options plus fines si l'équipe grandit.
-Ne partagez jamais votre jeton, et révoquez-le immédiatement si une personne
-quitte l'association ou si vous le suspectez compromis (même page GitHub,
-bouton "Delete").
+- **Jeton d'accès personnel** (méthode actuelle) : chacun crée un jeton dans
+  GitHub et le colle dans `/admin`. La procédure diffère entre le compte
+  `dastrolouviers` lui-même (jeton _fine-grained_) et un bénévole avec son
+  propre compte (jeton _classic_ `public_repo`).
+- **Bouton « Sign in with GitHub »** : nécessite de déployer une fois un petit
+  Worker Cloudflare gratuit (`sveltia-cms-auth`) et une GitHub App. Tant que ce
+  n'est pas fait, ce bouton affiche « Not Found » : utilisez le jeton.
+
+Quand une personne quitte l'association, retirez-la des collaborateurs du
+dépôt et faites-lui supprimer son jeton.
 
 ## Comment un bénévole édite le contenu
 
 1. Se rendre sur `/admin` du site.
-2. Se connecter avec son jeton GitHub personnel (voir ci-dessus).
+2. Se connecter (jeton GitHub ou bouton GitHub, voir ci-dessus).
 3. Choisir une collection (Articles, Le bureau, Matériel, Galerie, Pages
    statiques), créer ou modifier un item.
 4. Laisser le champ **Statut** sur "Brouillon" tant que le contenu n'est

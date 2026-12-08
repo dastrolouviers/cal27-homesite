@@ -162,12 +162,14 @@ image ajoutée — compressez les photos avant upload si possible.
 ## Permissions
 
 Il n'y a pas de rôles fins (Rédacteur/Éditeur) comme un CMS classique
-aurait pu en offrir : l'authentification se fait par **jeton d'accès
-personnel GitHub** (Personal Access Token), qui donne un accès en écriture
-complet au dépôt à quiconque le détient. Voir le README pour la procédure
-de création d'un jeton et la liste des personnes à qui en donner un.
+aurait pu en offrir : toute personne collaboratrice du dépôt GitHub peut
+modifier tout le dépôt, code compris. La connexion à `/admin` se fait par
+**jeton d'accès personnel GitHub** ou par **bouton GitHub** via un Worker
+Cloudflare et une GitHub App limitée au seul dépôt du club. Procédures
+détaillées : [`admin-connexion.md`](admin-connexion.md).
 
 C'est un compromis assumé pour rester simple : convient à une petite
-équipe de confiance (bureau de l'association), mais si le nombre de
-bénévoles éditeurs grandit significativement, il faudra reconsidérer
-(ex: GitHub OAuth App avec accès scoped, ou retour à un vrai CMS).
+équipe de confiance (bureau de l'association). Si le nombre de bénévoles
+éditeurs grandit significativement, envisager
+[Sveltia CMS Additions](https://sveltiacms.app/en/docs/additions) (rôles
+utilisateurs) ou le passage du dépôt dans une organisation GitHub.
