@@ -2,66 +2,100 @@
 status: published
 title: Politique de confidentialité
 seo_title:
-seo_description:
+seo_description: "Comment le Club d'Astronomie de Louviers (CAL27) traite les données personnelles."
 ---
 
-Le Club d'Astronomie de Louviers accorde une importance toute particulière au droit à la vie privée des internautes et s'engage à protéger leurs données personnelles selon la législation française et européenne en vigueur. Aucune donnée personnelle n'est demandée aux visiteurs pour leur permettre de consulter le site Internet www.astrolouviers.fr.
+Le Club d'Astronomie de Louviers accorde une importance particulière au respect
+de la vie privée. Cette page explique quelles données personnelles peuvent être
+traitées lorsque vous consultez www.astrolouviers.fr ou entrez en contact avec
+le club, et comment exercer vos droits, conformément au Règlement général sur la
+protection des données (RGPD) et à la loi « Informatique et libertés ».
 
-La présente politique de confidentialité expose nos pratiques concernant les informations que nous pouvons collecter sur le Site et leur utilisation.
+## 1. Responsable du traitement
 
-## 1. Identité du responsable de traitement
+Club d'Astronomie de Louviers (CAL27), association loi 1901
+CAL, Mairie de Louviers, BP 621, 27406 Louviers Cedex
+Courriel : [contact@astrolouviers.fr](mailto:contact@astrolouviers.fr)
 
-Le CAL (Club d'Astronomie de Louviers), telle qu'identifiée ci-dessous, agit en qualité de Responsable de traitement à l'égard des données personnelles collectées sur le Site :
+## 2. Ce que le site ne fait pas
 
-Club d'Astronomie de Louviers
-SIRET :
-CAL, Mairie de Louviers, BP 621, 27406 LOUVIERS CEDEX
+- Le site ne comporte **aucun formulaire**, aucun compte utilisateur et aucune
+  inscription.
+- Le club n'utilise **aucun outil de mesure d'audience** ni aucun cookie
+  publicitaire, et ne dépose lui-même aucun cookie.
 
-## 2. Portée et acceptation de notre Politique de Confidentialité
+La simple consultation du site ne nécessite donc de vous fournir aucune donnée
+personnelle.
 
-La présente Politique de Confidentialité s'applique à toutes les informations collectées à partir de www.astrolouviers.fr ou astrolouviers.fr et ne s'applique pas aux informations collectées à partir d'autres sources comme notre page Facebook.
+## 3. Hébergement
 
-En utilisant notre site, vous acceptez les termes de notre Politique de Confidentialité. Si vous refusez les termes de notre Politique de Confidentialité, nous vous demandons de ne pas nous transmettre d'information à caractère personnel.
+Le site est hébergé par GitHub Pages (GitHub, Inc., États-Unis). Comme tout
+hébergeur, GitHub enregistre techniquement l'adresse IP des visiteurs pour
+assurer le fonctionnement et la sécurité du service. Ces données sont traitées
+par GitHub selon sa propre
+[déclaration de confidentialité](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement) ;
+le club n'y a pas accès.
 
-## 3. Données collectées sur notre site
+## 4. Contenus fournis par des services tiers
 
-### 3.1 Quelles sont ces données ?
+Pour afficher certains éléments, votre navigateur se connecte directement aux
+services ci-dessous, qui reçoivent alors votre adresse IP et des informations
+techniques sur votre navigateur :
 
-Nous collectons dans notre base de données diverses informations comme vos noms, prénoms, adresse mail, mot de passe, données de connexion, données de navigation.
+| Service                    | Utilisation                          | Pages concernées      |
+| -------------------------- | ------------------------------------ | --------------------- |
+| Google Fonts (Google)      | Polices de caractères                | Toutes                |
+| OpenStreetMap et unpkg.com | Carte « Nous trouver »               | Toutes (pied de page) |
+| Google Agenda (Google)     | Agenda du club intégré               | Accueil, Calendrier   |
+| meteoblue                  | Prévisions de seeing                 | Accueil               |
+| calendrier-lunaire.net     | Phase de la Lune                     | Accueil               |
+| NASA (SDO) et NOAA (SWPC)  | Images du Soleil, aurores, indice Kp | Accueil               |
 
-Le caractère obligatoire ou facultatif des données vous est signalé lors de la collecte par un astérisque. Certaines données sont collectées automatiquement du fait de vos actions sur le site mais elles restent alors anonymes. Elles servent alors à générer des mesures d'audience sur les pages consultées sur notre site.
+Certains de ces services, en particulier Google Agenda, peuvent déposer leurs
+propres cookies, notamment si vous êtes connecté à votre compte Google. Ces
+traitements relèvent de la politique de confidentialité de chaque service.
+Vous pouvez les bloquer via les réglages de votre navigateur ; seul l'élément
+concerné ne s'affichera alors plus.
 
-### 3.2 Quand ?
+## 5. Données que vous nous transmettez
 
-Nous collectons les informations que vous nous fournissez notamment quand :
+**Contact par courriel.** Si vous écrivez au club, votre adresse et le contenu
+de votre message sont utilisés uniquement pour vous répondre, et ne sont
+conservés que le temps nécessaire au suivi de votre demande.
 
-- vous adhérez à notre association
-- vous vous inscrivez à notre Newsletter
-- vous nous contactez
+**Adhésion.** L'adhésion et le paiement de la cotisation se font sur la
+plateforme [Yapla](https://www.yapla.com/), qui traite pour le compte du club
+les données nécessaires à la gestion des adhésions (identité, coordonnées,
+paiement). Ces données sont conservées pendant la durée de l'adhésion, puis le
+temps nécessaire au respect des obligations légales et comptables de
+l'association.
 
-### 3.3 Finalités de la collecte des informations personnelles
+Dans tous les cas, ces données ne sont accessibles qu'aux membres du bureau
+(présidence, secrétariat, trésorerie). Elles ne sont jamais vendues ni cédées à
+des tiers, sauf obligation légale (demande d'une autorité judiciaire, par
+exemple).
 
-Notre club d'astronomie est une association loi 1901, nous restreignons donc au maximum la collecte des données personnelles et ne les utilisons uniquement que pour revenir vers vous.
+## 6. Liens vers d'autres sites
 
-Ces données personnelles ne pourront en aucun cas être transmises ou cédées à des tiers sans modification préalable de cette Politique de Confidentialité. Il faudra alors que vous redonniez votre accord pour cette nouvelle Politique de Confidentialité.
+Le site contient des liens vers des sites extérieurs (Facebook, revendeurs,
+ressources astronomiques…). Une fois sur ces sites, c'est leur propre politique
+de confidentialité qui s'applique.
 
-Les destinataires des données personnelles recueillies peuvent être le secrétariat, la trésorerie et la présidence du Club d'Astronomie de Louviers.
+## 7. Vos droits
 
-Enfin, le Club d'Astronomie de Louviers peut être amené à divulguer les données personnelles aux autorités judiciaires, aux forces de l'ordre ou à toute autorité lorsque cela est requis par la loi ou si nous sommes tenus au respect d'une obligation légale à laquelle nous sommes soumis.
+Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation
+et d'opposition au traitement de vos données, ainsi que d'un droit à la
+portabilité. Pour les exercer, écrivez à
+[contact@astrolouviers.fr](mailto:contact@astrolouviers.fr) ou à l'adresse
+postale indiquée ci-dessus.
 
-### 3.4 Durée de conservation
+Si vous estimez, après nous avoir contactés, que vos droits ne sont pas
+respectés, vous pouvez adresser une réclamation à la
+[CNIL](https://www.cnil.fr/fr/plaintes).
 
-Le Club d'Astronomie de Louviers conserve vos données personnelles aussi longtemps que cela nous est nécessaire pour la réalisation des finalités pour lesquelles elles ont été collectées.
+## 8. Modifications
 
-## 4. Vos droits
+Cette politique peut être mise à jour, notamment si le site évolue. La version
+en vigueur est celle publiée sur cette page.
 
-Conformément à la loi « Informatique et libertés » du 6 janvier 1978 (art. 34), vous disposez d'un droit d'accès, de modification, de rectification et de suppression des données qui vous concernent. Pour exercer ces droits, vous pouvez :
-
-- Contacter le webmaster du site en écrivant un mail à [webmaster@astrolouviers.fr](mailto:webmaster@astrolouviers.fr)
-- Contacter l'association en écrivant à CAL, Mairie de Louviers, BP 621, 27406 LOUVIERS CEDEX
-
-Vous avez également le droit de porter une réclamation auprès de la CNIL (Commission Nationale de l'Informatique et des Libertés).
-
-## 5. Sécurité
-
-La sécurité est importante à nos yeux, aussi les risques d'interception ou de récupération de vos données par des tiers sont limités, mais nous ne pouvons le garantir. En nous transmettant des données personnelles, vous acceptez ce risque et, dans la limite de ce qui est autorisé par les lois en vigueur, nous ne pourrons être tenus pour responsables en cas de dommage direct ou indirect, de pertes, de coûts, que ce soit contractuel, délictuel, y compris par négligence, que vous pourriez subir en cas d'accès non autorisé, de perte ou d'altération de vos données.
+_Dernière mise à jour : décembre 2026._
