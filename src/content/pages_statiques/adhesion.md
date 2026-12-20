@@ -5,7 +5,8 @@ seo_title:
 seo_description:
 ---
 
-La cotisation annuelle est de 25€ (15€ pour les étudiants). Elle donne accès
+La cotisation annuelle est de 30€ (15€ pour un second adulte d'une même
+famille, 5€ pour les moins de 18 ans). Elle donne accès
 aux réunions bimensuelles, aux soirées d'observation et au matériel du club,
 et permet de profiter de l'entraide et de l'expérience des autres membres.
 

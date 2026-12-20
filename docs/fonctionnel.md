@@ -147,7 +147,7 @@ Pages à contenu libre, chacune alimentée par une entrée de la collection
 `pages_statiques` (slug fixe). Si l'entrée est absente ou en brouillon, la
 page affiche un texte de secours minimal plutôt qu'une erreur.
 
-- **Adhésion** : tarif (25 €, 15 € étudiants) et lien vers l'espace membres
+- **Adhésion** : tarif (30 €, 15 € famille, 5 € moins de 18 ans) et lien vers l'espace membres
   Yapla. Le site ne traite aucun paiement.
 - **AstroKidz** : même mécanisme, avec le **thème visuel « kidz »** (violet /
   orange, police Poppins).
